@@ -52,7 +52,7 @@ public class Bud : MonoBehaviour, IDamageable
     void IDamageable.Death()
     {
         //Play VFX or something
-        BudsManager.BudsManagerInstance.RemoveFromList(gameObject);
+        BudsManager.BudsManagerInstance.BudDestroyed(gameObject);
         Destroy(gameObject);
     }
     

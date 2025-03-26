@@ -6,6 +6,6 @@ public class PlayerInitializer : MonoBehaviour
     public PlayerInputManager playerInputManager;
     void Start()
     {
-        PlayerInputManager.instance.JoinPlayer();
+        //PlayerInputManager.instance.JoinPlayer();
     }
 }

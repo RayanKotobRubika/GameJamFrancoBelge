@@ -1,4 +1,5 @@
 using System;
+using _Scripts.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vector2 = UnityEngine.Vector2;
@@ -29,6 +30,7 @@ public class Player : MonoBehaviour
     {
         MainCamera = Camera.main;
         Rigidbody = GetComponent<Rigidbody>();
+        MenuManager.Instance.characters.Add(gameObject);
     }
 
     void Update()
@@ -88,6 +90,11 @@ public class Player : MonoBehaviour
         if (!ctx.performed || _activeFlower == null) return;
 
         PlantBud();
+    }
+    
+    public void PauseGame(InputAction.CallbackContext ctx)
+    {
+        MenuManager.Instance.Pause();
     }
 
     private void HoldFlower()

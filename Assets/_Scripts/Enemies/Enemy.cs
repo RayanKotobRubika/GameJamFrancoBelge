@@ -1,5 +1,6 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour, IDamageable
 {
@@ -8,17 +9,31 @@ public class Enemy : MonoBehaviour, IDamageable
     [field: SerializeField] public int MaterialsAmount { get; private set; } = 5;
     [SerializeField] private EnemyMaterials _materialsPrefab;
 
-    public EnemyDamage onTriggerEnterEvent;
+    public EnemyDamage DamageEvent;
+    public NavMeshAgent NavAgent;
+    public bool CanNavigate;
+    private GameObject Target; 
 
     void Start()
     {
-        onTriggerEnterEvent.onTriggerEnter.AddListener(DamageTrigger);
+        DamageEvent.onTriggerEnter.AddListener(DamageTrigger);
+        StartCoroutine(ManagerLinking());
     }
 
-    // Update is called once per frame
-    void Update()
+    private IEnumerator ManagerLinking()
     {
-        
+        yield return null;
+        BudsManager.BudsManagerInstance.NewEnemy(this);
+        NewTarget();
+    }
+
+    public void NewTarget()
+    {
+        Target = BudsManager.BudsManagerInstance.GetClosestBud(this, out CanNavigate);
+        if (CanNavigate)
+        {
+            NavAgent.destination = Target.transform.position;
+        }
     }
 
     void IDamageable.Death()
@@ -26,7 +41,6 @@ public class Enemy : MonoBehaviour, IDamageable
         //Play VFX or something
         EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
         em.Amount = MaterialsAmount;
-        onTriggerEnterEvent.onTriggerEnter.RemoveListener(DamageTrigger);
         Destroy(gameObject);
     }
 

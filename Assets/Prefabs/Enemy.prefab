@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 6503705629082844749}
   - component: {fileID: 783608049011280660}
   - component: {fileID: 4075719046686547754}
+  - component: {fileID: 4705727694992520059}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
@@ -242,9 +243,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HealthPoints>k__BackingField: 3
   <Damage>k__BackingField: 1
+  DamageEvent: {fileID: 1254069956834124445}
+  NavAgent: {fileID: 4705727694992520059}
+  CanNavigate: 1
   <MaterialsAmount>k__BackingField: 5
-  _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07, type: 3}
-  onTriggerEnterEvent: {fileID: 1254069956834124445}
+  _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07,
+    type: 3}
+--- !u!195 &4705727694992520059
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811674472867892176}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &4262586920580622633
 GameObject:
   m_ObjectHideFlags: 0
