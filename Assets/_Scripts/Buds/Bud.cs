@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class Bud : MonoBehaviour
+public class Bud : MonoBehaviour, IDamageable
 {
+    [Header("HP")]
+    [field: SerializeField] public int HealthPoints { get; set; }
+    public int Damage { get; set; }
     [Header("General")]
     [SerializeField] protected int level;
     protected List<Flower> flowers = new List<Flower>();
@@ -18,6 +21,7 @@ public class Bud : MonoBehaviour
     private void Start()
     {
         ResetTimer();
+        BudsManager.BudsManagerInstance.BudsList.Add(gameObject);
     }
 
     private void Update()
@@ -43,5 +47,12 @@ public class Bud : MonoBehaviour
     private void ResetTimer()
     {
         _spawnTimer = Random.Range(_flowerSpawnWindow.x, _flowerSpawnWindow.y);
+    }
+
+    void IDamageable.Death()
+    {
+        //Play VFX or something
+        BudsManager.BudsManagerInstance.RemoveFromList(gameObject);
+        Destroy(gameObject);
     }
 }
