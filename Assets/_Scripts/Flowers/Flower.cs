@@ -14,10 +14,12 @@ public enum FlowerState
 
 public class Flower : MonoBehaviour
 {
+    [field:SerializeField] public int Level { get; private set; }
     [SerializeField] private MeshRenderer _meshRenderer;
     [SerializeField] private SphereCollider _collider;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private float _lifeSpan;
+    [SerializeField] private int _damage;
     private PlayerInventory _playerInventory;
     public FlowerState FlowerState { get; private set; } = FlowerState.None;
 
@@ -50,8 +52,7 @@ public class Flower : MonoBehaviour
             
             if (other.TryGetComponent(out IDamageable damageable))
             {
-                damageable.GetDamage(1);
-                Debug.Log("Allumer le feu");
+                damageable.GetDamage(_damage);
             }
             
             Destroy(gameObject);
@@ -82,8 +83,21 @@ public class Flower : MonoBehaviour
 
     public void Shoot(Transform t, float throwStrength)
     {
-        FlowerState  = FlowerState.Throwed;
+        FlowerState = FlowerState.Throwed;
         Destroy(gameObject, _lifeSpan);
         _rigidbody.AddForce(t.forward * throwStrength, ForceMode.Impulse);
+    }
+
+    public void Plant()
+    {
+        StartCoroutine(PlantCoroutine());
+    }
+
+    private IEnumerator PlantCoroutine()
+    {
+        yield return new WaitForSeconds(Level * 1.5f);
+        
+        Instantiate(BudsManager.Instance.SubBudsPerLevel[Level], _playerInventory.transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
 }

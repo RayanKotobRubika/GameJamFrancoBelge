@@ -242,6 +242,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HealthPoints>k__BackingField: 3
   <Damage>k__BackingField: 1
+  <MaterialsAmount>k__BackingField: 5
+  _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07, type: 3}
   onTriggerEnterEvent: {fileID: 1254069956834124445}
 --- !u!1 &4262586920580622633
 GameObject:

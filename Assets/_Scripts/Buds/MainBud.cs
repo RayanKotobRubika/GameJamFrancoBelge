@@ -1,10 +1,72 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class MainBud : Bud
 {
+    [SerializeField] private List<int> _materialsPerUpgrade;
+    public int _currentMaterials = 0;
+    
+    private void Awake()
+    {
+        level = 0;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        
+        if (_currentMaterials >= _materialsPerUpgrade[level])
+            LevelUp();
+    }
+
     protected override void SpawnFlower()
     {
         base.SpawnFlower();
+
+        Vector3 pos = RandomPointInAnnulus(transform.position, spawnRadius.x, spawnRadius.y);
+
+        float sum = FlowerSpawnManager.Instance.MainBudFlowersSpawnRates.TakeWhile((t, i) => i <= level).Sum();
+
+        float rand = Random.Range(0, sum);
+
+        float sum2 = 0;
+        for (int i = 0; i < FlowerSpawnManager.Instance.MainBudFlowersSpawnRates.Count; i++)
+        {
+            sum2 += FlowerSpawnManager.Instance.MainBudFlowersSpawnRates[i];
+            
+            if (!(rand < sum2)) continue;
+            
+            Flower flower = Instantiate(FlowerSpawnManager.Instance.Flowers[i], pos, Quaternion.identity);
+            flowers.Add(flower);
+            return;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
+        
+        AddMaterials(playerInventory.CurrentMaterials);
+        playerInventory.EmptyMaterials();
+    }
+
+    public void AddMaterials(int amount)
+    {
+        _currentMaterials += amount;
+    }
+
+    private void LevelUp()
+    {
+        _currentMaterials -= _materialsPerUpgrade[level];
+        level++;
+        RefreshBudDisplay();
+    }
+
+    private void RefreshBudDisplay()
+    {
+        
     }
 }

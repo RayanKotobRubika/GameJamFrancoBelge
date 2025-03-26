@@ -85,10 +85,9 @@ public class Player : MonoBehaviour
 
     public void Plant(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed)
-        {
-            print("Plant");
-        }
+        if (!ctx.performed || _activeFlower == null) return;
+
+        PlantBud();
     }
 
     private void HoldFlower()
@@ -103,6 +102,12 @@ public class Player : MonoBehaviour
     private void ShootFlower()
     {
         _activeFlower.Shoot(transform, _throwStrength);
+        _activeFlower = null;
+    }
+
+    private void PlantBud()
+    {
+        _activeFlower.Plant();
         _activeFlower = null;
     }
 }

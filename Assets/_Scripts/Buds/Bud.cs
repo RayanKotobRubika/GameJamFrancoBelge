@@ -24,7 +24,7 @@ public class Bud : MonoBehaviour, IDamageable
         BudsManager.BudsManagerInstance.BudsList.Add(gameObject);
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         HandleFlowerSpawn();
     }
@@ -54,5 +54,17 @@ public class Bud : MonoBehaviour, IDamageable
         //Play VFX or something
         BudsManager.BudsManagerInstance.RemoveFromList(gameObject);
         Destroy(gameObject);
+    }
+    
+    protected Vector3 RandomPointInAnnulus(Vector3 origin, float minRadius, float maxRadius) {
+        float angle = Random.value * Mathf.PI * 2f;
+        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+    
+        float minRadiusSquared = minRadius * minRadius;
+        float maxRadiusSquared = maxRadius * maxRadius;
+        float distance = Mathf.Sqrt(Random.value * (maxRadiusSquared - minRadiusSquared) + minRadiusSquared);
+    
+        Vector3 position = new Vector3(direction.x, 0, direction.y) * distance;
+        return origin + position;
     }
 }

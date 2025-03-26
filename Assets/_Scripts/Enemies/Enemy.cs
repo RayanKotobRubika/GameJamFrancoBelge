@@ -5,6 +5,8 @@ public class Enemy : MonoBehaviour, IDamageable
 {
     [field:SerializeField] public int HealthPoints { get; set; }
     [field:SerializeField] public int Damage { get; set; }
+    [field: SerializeField] public int MaterialsAmount { get; private set; } = 5;
+    [SerializeField] private EnemyMaterials _materialsPrefab;
 
     public EnemyDamage onTriggerEnterEvent;
 
@@ -22,6 +24,8 @@ public class Enemy : MonoBehaviour, IDamageable
     void IDamageable.Death()
     {
         //Play VFX or something
+        EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
+        em.Amount = MaterialsAmount;
         onTriggerEnterEvent.onTriggerEnter.RemoveListener(DamageTrigger);
         Destroy(gameObject);
     }

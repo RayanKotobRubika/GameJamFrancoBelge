@@ -133,6 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a637a9dd8f60a8041bbd4f2dd1e76968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Level>k__BackingField: 2
   _meshRenderer: {fileID: 950440071110923329}
   _collider: {fileID: 8379961764866956372}
   _rigidbody: {fileID: 1542771201885228519}

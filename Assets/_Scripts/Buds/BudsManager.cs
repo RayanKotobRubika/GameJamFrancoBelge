@@ -4,11 +4,23 @@ using UnityEngine.UIElements;
 
 public class BudsManager : MonoBehaviour
 {
+    public static BudsManager Instance;
+    
+    public List<SubBud> SubBudsPerLevel;
     public List<GameObject> BudsList;
     public static BudsManager BudsManagerInstance;
 
     private void Awake()
     {
+        if (Instance != null && Instance != this) 
+        { 
+            Destroy(this); 
+        } 
+        else 
+        { 
+            Instance = this; 
+        } 
+        
         if (BudsManagerInstance != null) { Destroy(gameObject); }
         BudsManagerInstance = this;
     }
