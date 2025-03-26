@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
     [Header("MovementVariables")]
     [Range(0,20)] public float Speed = 5.0f;
     [SerializeField] private float maxSpeed;
+
+    private bool _lookAround;
     void Start()
     {
         MainCamera = Camera.main;
@@ -54,7 +56,7 @@ public class Player : MonoBehaviour
     {
         if (MainCamera == null) {return;}
 
-        Vector2 currentDir = ctx.ReadValue<Vector2>().normalized;
+        Vector2 currentDir = ctx.ReadValue<Vector2>();
         PlayerMovementInput = new Vector3(currentDir.x, 0, currentDir.y);
         
         //Vector3 cameraFront = new Vector3(MainCamera.transform.up.x, 0, MainCamera.transform.up.z) * ctx.ReadValue<Vector2>().y;
@@ -63,10 +65,21 @@ public class Player : MonoBehaviour
         //PlayerMovementInput = cameraFront;
         //PlayerMovementInput += cameraRight;
 
-        //Rotation
-        if (PlayerMovementInput == Vector3.zero) { return; }
-        //Vector3 Direction = new Vector3(PlayerMovementInput.x, 0, PlayerMovementInput.z);
-        Rigidbody.rotation = Quaternion.LookRotation(PlayerMovementInput, Vector3.up);
+        if (PlayerMovementInput == Vector3.zero) return;
+        
+        if (!_lookAround) Rigidbody.rotation = Quaternion.LookRotation(PlayerMovementInput, Vector3.up);
+    }
+
+    public void SetLook(InputAction.CallbackContext ctx)
+    {
+        var lookDirection = ctx.ReadValue<Vector2>();
+
+        if (lookDirection != Vector2.zero)
+        {
+            _lookAround = true;
+            Rigidbody.rotation = Quaternion.LookRotation(new Vector3(lookDirection.x, 0, lookDirection.y), Vector3.up);
+        }
+        else _lookAround = false;
     }
 
     public void Plant(InputAction.CallbackContext ctx)
