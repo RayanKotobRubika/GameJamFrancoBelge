@@ -348,7 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11fcb332b7530904bb213c204a41d233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxFlowerAmount: 10
+  _maxFlowerAmount: 1000
 --- !u!1 &7862678288789190947
 GameObject:
   m_ObjectHideFlags: 0

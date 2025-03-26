@@ -28,15 +28,6 @@ public class Player : MonoBehaviour
         MainCamera = Camera.main;
         Rigidbody = GetComponent<Rigidbody>();
     }
-    
-    public void Attack(InputAction.CallbackContext ctx)
-    {
-        if (ctx.performed)
-        {
-            GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
-            bullet.transform.SetParent(transform);
-        }
-    }
 
     void Update()
     {
@@ -51,8 +42,8 @@ public class Player : MonoBehaviour
     {
         if (!ctx.performed) return;
         
-        // GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
-        // bullet.transform.SetParent(transform);
+        GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
+        bullet.transform.SetParent(transform);
 
         ShootFlower();
     }
@@ -90,12 +81,14 @@ public class Player : MonoBehaviour
         
         _activeFlower = _playerInventory.Flowers[0];
         _activeFlower.transform.SetParent(AttackSocket.transform);
-        _activeFlower.ActivateMeshRenderer();
+        _activeFlower.transform.localPosition = Vector3.zero;
+        _activeFlower.Activate();
         _playerInventory.Flowers.RemoveAt(0);
     }
 
     private void ShootFlower()
     {
         _activeFlower.Shoot(transform, _throwStrength);
+        _activeFlower = null;
     }
 }

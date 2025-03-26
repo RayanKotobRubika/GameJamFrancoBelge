@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] private int _maxFlowerAmount;
-    public List<Flower> Flowers { get; private set; }
+    public List<Flower> Flowers { get; private set; } =  new List<Flower>();
 
     private void Awake()
     {
@@ -14,7 +14,8 @@ public class PlayerInventory : MonoBehaviour
 
     private void Update()
     {
-        
+        if (Flowers.Count == 0) return;
+        Debug.Log(Flowers[0]);
     }
 
     public bool AddFlower(Flower flower)

@@ -4,27 +4,26 @@ using UnityEngine;
 
 public class Flower : MonoBehaviour
 {
-    private MeshRenderer _meshRenderer;
-    private Rigidbody _rigidbody;
+    [SerializeField] private MeshRenderer _meshRenderer;
+    [SerializeField] private SphereCollider _collider;
+    [SerializeField] private Rigidbody _rigidbody;
+    [SerializeField] private float _lifeSpan;
     private PlayerInventory _playerInventory;
     private bool _pickable = false;
+    private bool _throwed = false;
 
     [Header("Animations")]
     [SerializeField] private float _scaleTime = 0.25f;
-
-    private void Awake()
-    {
-        _meshRenderer = GetComponent<MeshRenderer>();
-    }
 
     private void Update()
     {
         if (_pickable)
         {
             bool succeded = _playerInventory.AddFlower(this);
+            Debug.Log(succeded);
             
-            if (succeded)
-                PickedUpLogic();
+            if (succeded && _playerInventory.Flowers.Count > 0)
+                Deactivate();
         }
     }
 
@@ -38,25 +37,29 @@ public class Flower : MonoBehaviour
     
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject != _playerInventory.gameObject) return;
+        if (other.GetComponent<PlayerInventory>() != _playerInventory) return;
         
         _playerInventory = null;
         _pickable = false;
     }
 
-    public void ActivateMeshRenderer()
+    public void Activate()
     {
         _meshRenderer.enabled = true;
+        _collider.enabled = true;
     }
 
-    private void PickedUpLogic()
+    private void Deactivate()
     {
+        _pickable = false;
         _meshRenderer.enabled = false;
+        _collider.enabled = false;
     }
 
     public void Shoot(Transform transfrom, float throwStrength)
     {
         transform.SetParent(null);
+        Destroy(gameObject, _lifeSpan);
         _rigidbody.AddForce(transfrom.rotation.eulerAngles * throwStrength, ForceMode.Impulse);
     }
 }
