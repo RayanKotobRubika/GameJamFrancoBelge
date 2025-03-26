@@ -89,7 +89,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6641888411471857635}
   - component: {fileID: 7134021111919241645}
-  - component: {fileID: 6106614586456826389}
   m_Layer: 0
   m_Name: PlayerManager
   m_TagString: Untagged
@@ -147,7 +146,7 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
-    m_Reference: {fileID: 0}
+    m_Reference: {fileID: 3678942034674625633, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_PlayerPrefab: {fileID: 7072110737678817821, guid: 3a2e8865a05dbb24ba56a89643fc92e0, type: 3}
   m_SplitScreen: 0
   m_MaintainAspectRatioInSplitScreen: 0
@@ -158,19 +157,6 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
---- !u!114 &6106614586456826389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2798381986572735694}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cb2f8280ffc10d4988005edfc096c21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerInputManager: {fileID: 7134021111919241645}
 --- !u!1 &7877551441401102938
 GameObject:
   m_ObjectHideFlags: 0
