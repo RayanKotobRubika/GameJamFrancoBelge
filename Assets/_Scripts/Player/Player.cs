@@ -28,13 +28,23 @@ public class Player : MonoBehaviour
         MainCamera = Camera.main;
         Rigidbody = GetComponent<Rigidbody>();
     }
+    
+    public void Attack(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
+            bullet.transform.SetParent(transform);
+        }
+    }
 
     void Update()
     {
         if (_activeFlower == null)
             HoldFlower();
         
-        Rigidbody.linearVelocity = PlayerMovementInput * Time.deltaTime * Speed * 100;
+        
+        Rigidbody.linearVelocity = PlayerMovementInput * (Time.deltaTime * Speed * 100);
     }
     
     public void Attack(InputAction.CallbackContext ctx)
@@ -51,16 +61,19 @@ public class Player : MonoBehaviour
     {
         if (MainCamera == null) {return;}
 
-        Vector3 cameraFront = new Vector3(MainCamera.transform.forward.x, 0, MainCamera.transform.forward.z) * ctx.ReadValue<Vector2>().y;
-        Vector3 cameraRight = new Vector3(MainCamera.transform.right.x, 0, MainCamera.transform.right.z) * ctx.ReadValue<Vector2>().x;
+        Vector2 currentDir = ctx.ReadValue<Vector2>().normalized;
+        PlayerMovementInput = new Vector3(currentDir.x, 0, currentDir.y);
+        
+        //Vector3 cameraFront = new Vector3(MainCamera.transform.up.x, 0, MainCamera.transform.up.z) * ctx.ReadValue<Vector2>().y;
+        //Vector3 cameraRight = new Vector3(MainCamera.transform.right.x, 0, MainCamera.transform.right.z) * ctx.ReadValue<Vector2>().x;
 
-        PlayerMovementInput = cameraFront;
-        PlayerMovementInput += cameraRight;
+        //PlayerMovementInput = cameraFront;
+        //PlayerMovementInput += cameraRight;
 
         //Rotation
         if (PlayerMovementInput == Vector3.zero) { return; }
-        Vector3 Direction = new Vector3(PlayerMovementInput.x, 0, PlayerMovementInput.z);
-        Rigidbody.rotation = Quaternion.LookRotation(Direction, Vector3.up);
+        //Vector3 Direction = new Vector3(PlayerMovementInput.x, 0, PlayerMovementInput.z);
+        Rigidbody.rotation = Quaternion.LookRotation(PlayerMovementInput, Vector3.up);
     }
 
     public void Plant(InputAction.CallbackContext ctx)
