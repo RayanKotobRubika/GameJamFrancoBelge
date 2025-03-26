@@ -1,15 +1,27 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vector2 = UnityEngine.Vector2;
 
 public class Player : MonoBehaviour
 {
+
     public GameObject Bullet;
 
     private Vector3 PlayerMovementInput;
     private Camera MainCamera;
     private Rigidbody Rigidbody;
     [SerializeField] private GameObject AttackSocket;
+    
+    [SerializeField] private float _throwStrength;
+    private Flower _activeFlower;
+    private PlayerInventory _playerInventory;
+
+    private void Awake()
+    {
+        _playerInventory = GetComponent<PlayerInventory>();
+    }
+
     
     [Header("MovementVariables")]
     [Range(0,20)] public float Speed = 5.0f;
@@ -20,6 +32,12 @@ public class Player : MonoBehaviour
     {
         MainCamera = Camera.main;
         Rigidbody = GetComponent<Rigidbody>();
+    }
+
+    void Update()
+    {
+        if (_activeFlower == null)
+            HoldFlower();
     }
     
     public void Attack(InputAction.CallbackContext ctx)
@@ -35,11 +53,12 @@ public class Player : MonoBehaviour
     {
         Rigidbody.linearVelocity = PlayerMovementInput * Speed;
     }
+    
     public void SetMove(InputAction.CallbackContext ctx)
     {
         if (MainCamera == null) {return;}
 
-        Vector2 currentDir = ctx.ReadValue<Vector2>();
+        Vector2 currentDir = ctx.ReadValue<Vector2>().normalized;
         PlayerMovementInput = new Vector3(currentDir.x, 0, currentDir.y);
         
         //Vector3 cameraFront = new Vector3(MainCamera.transform.up.x, 0, MainCamera.transform.up.z) * ctx.ReadValue<Vector2>().y;
@@ -71,5 +90,22 @@ public class Player : MonoBehaviour
         {
             print("Plant");
         }
+    }
+
+    private void HoldFlower()
+    {
+        if (_playerInventory.Flowers.Count == 0) return;
+        
+        _activeFlower = _playerInventory.Flowers[0];
+        _activeFlower.transform.SetParent(AttackSocket.transform);
+        _activeFlower.transform.localPosition = Vector3.zero;
+        _activeFlower.Activate();
+        _playerInventory.Flowers.RemoveAt(0);
+    }
+
+    private void ShootFlower()
+    {
+        _activeFlower.Shoot(transform, _throwStrength);
+        _activeFlower = null;
     }
 }
