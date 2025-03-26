@@ -14,6 +14,8 @@ public class Player : MonoBehaviour
     [Header("MovementVariables")]
     [Range(0,20)] public float Speed = 5.0f;
     [SerializeField] private float maxSpeed;
+
+    private bool _lookAround;
     void Start()
     {
         MainCamera = Camera.main;
@@ -46,9 +48,21 @@ public class Player : MonoBehaviour
         //PlayerMovementInput = cameraFront;
         //PlayerMovementInput += cameraRight;
 
-        //Rotation
-        if (PlayerMovementInput == Vector3.zero) { return; }
-        Rigidbody.rotation = Quaternion.LookRotation(PlayerMovementInput, Vector3.up);
+        if (PlayerMovementInput == Vector3.zero) return;
+        
+        if (!_lookAround) Rigidbody.rotation = Quaternion.LookRotation(PlayerMovementInput, Vector3.up);
+    }
+
+    public void SetLook(InputAction.CallbackContext ctx)
+    {
+        var lookDirection = ctx.ReadValue<Vector2>();
+
+        if (lookDirection != Vector2.zero)
+        {
+            _lookAround = true;
+            Rigidbody.rotation = Quaternion.LookRotation(new Vector3(lookDirection.x, 0, lookDirection.y), Vector3.up);
+        }
+        else _lookAround = false;
     }
 
     public void Plant(InputAction.CallbackContext ctx)
