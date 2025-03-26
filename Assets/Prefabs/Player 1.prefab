@@ -136,10 +136,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ed824ab08a994469269389973f3a58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 15
   Bullet: {fileID: 3325126871188429446, guid: 7efed536d842953439447f36269d8168, type: 3}
   AttackSocket: {fileID: 9044484684675608326}
-  _throwStrength: 0
+  _throwStrength: 10
+  Speed: 15
+  maxSpeed: 0
 --- !u!114 &608719643869755427
 MonoBehaviour:
   m_ObjectHideFlags: 0

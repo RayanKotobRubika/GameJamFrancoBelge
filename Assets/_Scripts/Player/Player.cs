@@ -5,9 +5,6 @@ using Vector2 = UnityEngine.Vector2;
 
 public class Player : MonoBehaviour
 {
-
-    public GameObject Bullet;
-
     private Vector3 PlayerMovementInput;
     private Camera MainCamera;
     private Rigidbody Rigidbody;
@@ -36,15 +33,16 @@ public class Player : MonoBehaviour
     {
         if (_activeFlower == null)
             HoldFlower();
+        else
+            _activeFlower.transform.position = AttackSocket.transform.position;
+        
     }
     
     public void Attack(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed)
-        {
-            GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
-            bullet.transform.SetParent(transform);
-        }
+        if (!ctx.performed || _activeFlower == null) return;
+
+        ShootFlower();
     }
 
     void FixedUpdate()
@@ -84,8 +82,6 @@ public class Player : MonoBehaviour
         if (_playerInventory.Flowers.Count == 0) return;
         
         _activeFlower = _playerInventory.Flowers[0];
-        _activeFlower.transform.SetParent(AttackSocket.transform);
-        _activeFlower.transform.localPosition = Vector3.zero;
         _activeFlower.Activate();
         _playerInventory.Flowers.RemoveAt(0);
     }

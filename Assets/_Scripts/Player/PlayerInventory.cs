@@ -12,12 +12,6 @@ public class PlayerInventory : MonoBehaviour
         _maxFlowerAmount--;
     }
 
-    private void Update()
-    {
-        if (Flowers.Count == 0) return;
-        Debug.Log(Flowers[0]);
-    }
-
     public bool AddFlower(Flower flower)
     {
         if (Flowers.Count < _maxFlowerAmount)
