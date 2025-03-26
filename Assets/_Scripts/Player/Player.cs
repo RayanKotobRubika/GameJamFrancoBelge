@@ -4,11 +4,14 @@ using Vector2 = UnityEngine.Vector2;
 
 public class Player : MonoBehaviour
 {
-    [Range(0,1000)] public float Speed = 1000.0f;
+    [Range(0,20)] public float Speed = 5.0f;
+
+    public GameObject Bullet;
 
     private Vector3 PlayerMovementInput;
     private Camera MainCamera;
-    Rigidbody Rigidbody;
+    private Rigidbody Rigidbody;
+    [SerializeField] private GameObject AttackSocket;
     void Start()
     {
         MainCamera = Camera.main;
@@ -19,21 +22,19 @@ public class Player : MonoBehaviour
     {
         if (ctx.performed)
         {
-            print("Attack");
+            GameObject bullet =  Instantiate(Bullet, AttackSocket.transform.position, transform.rotation);
+            bullet.transform.SetParent(transform);
         }
     }
 
     void Update()
     {
-        //transform.Translate(PlayerMovementInput * Time.deltaTime * Speed);
-        Rigidbody.linearVelocity = PlayerMovementInput * Time.deltaTime * Speed;
-       
+        Rigidbody.linearVelocity = PlayerMovementInput * Time.deltaTime * Speed * 100;
     }
     public void SetMove(InputAction.CallbackContext ctx)
     {
         if (MainCamera == null) {return;}
 
-        //Vector3 cameraFront = new Vector3(MainCamera.transform.up.x, 0, MainCamera.transform.up.z) * ctx.ReadValue<Vector2>().y; //Camera 90° 0 90°
         Vector3 cameraFront = new Vector3(MainCamera.transform.forward.x, 0, MainCamera.transform.forward.z) * ctx.ReadValue<Vector2>().y;
         Vector3 cameraRight = new Vector3(MainCamera.transform.right.x, 0, MainCamera.transform.right.z) * ctx.ReadValue<Vector2>().x;
 
@@ -42,7 +43,15 @@ public class Player : MonoBehaviour
 
         //Rotation
         if (PlayerMovementInput == Vector3.zero) { return; }
-        Vector3 Direction = new Vector3(-PlayerMovementInput.z, 0, PlayerMovementInput.x);
+        Vector3 Direction = new Vector3(PlayerMovementInput.x, 0, PlayerMovementInput.z);
         Rigidbody.rotation = Quaternion.LookRotation(Direction, Vector3.up);
+    }
+
+    public void Plant(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            print("Plant");
+        }
     }
 }
