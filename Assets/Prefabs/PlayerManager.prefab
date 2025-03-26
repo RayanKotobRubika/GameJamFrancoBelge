@@ -136,6 +136,77 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1417465967488071762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7929940136614546833}
+  - component: {fileID: 7506723676663696982}
+  m_Layer: 0
+  m_Name: EnemyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7929940136614546833
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417465967488071762}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.631655, y: -0.36580706, z: 9.889829}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6641888411471857635}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7506723676663696982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417465967488071762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f1f3757b64cc14491e695fad90ee2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Spawners: []
+  EnemyToSpawn: {fileID: 1811674472867892176, guid: 512507a3736fbcc41a424d63d9e02dc6, type: 3}
+  SpawnCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.013333336
+      value: 1.01131
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1.5805185
+      value: 1.0379499
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  TimerProbability: 0
 --- !u!1 &1545743536654914380
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,6 +418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360174f800c99464f912ff7144823ae1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SubBudsPerLevel: []
   BudsList: []
   EnemyTrackerList: []
 --- !u!1 &2798381986572735694
@@ -385,6 +457,7 @@ Transform:
   - {fileID: 8441757684729926011}
   - {fileID: 8308258518807677141}
   - {fileID: 7293990633927814825}
+  - {fileID: 7929940136614546833}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7134021111919241645
@@ -1540,7 +1613,7 @@ Transform:
   m_GameObject: {fileID: 7877551441401102938}
   serializedVersion: 2
   m_LocalRotation: {x: 0.42261827, y: 0, z: 0, w: 0.9063079}
-  m_LocalPosition: {x: 0, y: 106.2, z: -92.6}
+  m_LocalPosition: {x: 0, y: 168.1, z: -99.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
