@@ -58,7 +58,7 @@ public class Player : MonoBehaviour
     {
         if (MainCamera == null) {return;}
 
-        Vector2 currentDir = ctx.ReadValue<Vector2>().normalized;
+        Vector2 currentDir = ctx.ReadValue<Vector2>();
         PlayerMovementInput = new Vector3(currentDir.x, 0, currentDir.y);
         
         //Vector3 cameraFront = new Vector3(MainCamera.transform.up.x, 0, MainCamera.transform.up.z) * ctx.ReadValue<Vector2>().y;
