@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1724472680144083209}
   - component: {fileID: 5433654960149967480}
   - component: {fileID: 2358791550192769957}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,9 +99,9 @@ GameObject:
   - component: {fileID: 608719643869755427}
   - component: {fileID: 5928971789209820483}
   - component: {fileID: 4016026851781054967}
-  - component: {fileID: 4890801125356985323}
-  m_Layer: 0
-  m_Name: Player 1
+  - component: {fileID: -2569786874810481186}
+  m_Layer: 6
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,10 +136,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ed824ab08a994469269389973f3a58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Bullet: {fileID: 3325126871188429446, guid: 7efed536d842953439447f36269d8168, type: 3}
   AttackSocket: {fileID: 9044484684675608326}
   _throwStrength: 10
-  Speed: 15
+  Speed: 10
   maxSpeed: 0
 --- !u!114 &608719643869755427
 MonoBehaviour:
@@ -183,7 +182,19 @@ MonoBehaviour:
     m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
     m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5844085524700182110}
+        m_TargetAssemblyTypeName: Player, Assembly-CSharp
+        m_MethodName: SetLook
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
@@ -295,7 +306,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7072110737678817821}
   serializedVersion: 4
-  m_Mass: 0.0000001
+  m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -313,7 +324,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!136 &4016026851781054967
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -337,7 +348,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4890801125356985323
+--- !u!114 &-2569786874810481186
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -349,7 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11fcb332b7530904bb213c204a41d233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxFlowerAmount: 1000
+  _maxFlowerAmount: 10
 --- !u!1 &7862678288789190947
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,7 +372,7 @@ GameObject:
   - component: {fileID: 951933767831304337}
   - component: {fileID: 7068206848802635886}
   - component: {fileID: 3990092687099761250}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447,7 +458,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6868209383009366943}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AttackSocket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -480,7 +491,7 @@ GameObject:
   - component: {fileID: 8288978200469405590}
   - component: {fileID: 2212245599887678309}
   - component: {fileID: 4642778930022163074}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}

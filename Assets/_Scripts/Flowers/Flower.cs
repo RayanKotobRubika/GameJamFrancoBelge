@@ -48,6 +48,14 @@ public class Flower : MonoBehaviour
         if (FlowerState == FlowerState.Throwed)
         {
             
+            if (other.TryGetComponent(out IDamageable damageable))
+            {
+                damageable.GetDamage(1);
+                Debug.Log("Allumer le feu");
+            }
+            
+            Destroy(gameObject);
+            
         }
     }
     
@@ -72,9 +80,10 @@ public class Flower : MonoBehaviour
         _meshRenderer.enabled = false;
     }
 
-    public void Shoot(Transform transfrom, float throwStrength)
+    public void Shoot(Transform t, float throwStrength)
     {
+        FlowerState  = FlowerState.Throwed;
         Destroy(gameObject, _lifeSpan);
-        _rigidbody.AddForce(transfrom.forward * throwStrength, ForceMode.Impulse);
+        _rigidbody.AddForce(t.forward * throwStrength, ForceMode.Impulse);
     }
 }

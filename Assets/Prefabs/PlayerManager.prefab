@@ -1,5 +1,84 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1960225297699902148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3408809840478984459}
+  - component: {fileID: 8890360388840353585}
+  - component: {fileID: 9056291228704142620}
+  m_Layer: 0
+  m_Name: FlowerSpawnManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3408809840478984459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960225297699902148}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6641888411471857635}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8890360388840353585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960225297699902148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbf7e7358629e0443a9f4f978234f78c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Flowers:
+  - {fileID: 2684537411726694710, guid: 28d85bba7f647d04197e4cdb67f58488, type: 3}
+  - {fileID: 1587035620608574059, guid: a723462629900cb4197fe0e772365b12, type: 3}
+  - {fileID: 1495330420792531512, guid: 1d6bf68090f49dc4eaac53d654a9dc0a, type: 3}
+  - {fileID: 3383991368257067668, guid: 10f0e3841a34e7247a85bf92d10aee48, type: 3}
+  - {fileID: 4872973917360565779, guid: 2be602aafad3da14eab61a1f852b1431, type: 3}
+  - {fileID: 2743447263638775837, guid: b05ac2ff127b251429845260722b0822, type: 3}
+  SubBudSpecialFlowersSpawnRates:
+  - 50
+  - 40
+  - 30
+  - 20
+  - 10
+  - 10
+  MainBudFlowersSpawnRates:
+  - 50
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+--- !u!114 &9056291228704142620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960225297699902148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 360174f800c99464f912ff7144823ae1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BudsList: []
 --- !u!1 &2798381986572735694
 GameObject:
   m_ObjectHideFlags: 0
@@ -32,6 +111,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7992863172401503940}
+  - {fileID: 3408809840478984459}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7134021111919241645
@@ -119,8 +199,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7877551441401102938}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5735764, y: 0, z: 0, w: 0.8191521}
-  m_LocalPosition: {x: 0, y: 274, z: -104}
+  m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
+  m_LocalPosition: {x: 0, y: 20, z: -16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
