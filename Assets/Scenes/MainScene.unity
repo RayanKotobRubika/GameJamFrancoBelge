@@ -542,14 +542,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7506723676663696982, guid: 26d2221110922244daa073949dcdc8af, type: 3}
-      propertyPath: SpawnRate
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 7506723676663696982, guid: 26d2221110922244daa073949dcdc8af, type: 3}
-      propertyPath: SpawnRateByMinutes
-      value: 6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
