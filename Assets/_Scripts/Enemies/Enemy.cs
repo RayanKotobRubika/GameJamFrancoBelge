@@ -1,28 +1,45 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour, IDamageable
 {
     [field:SerializeField] public int HealthPoints { get; set; }
     [field:SerializeField] public int Damage { get; set; }
 
-    public EnemyDamage onTriggerEnterEvent;
+    public EnemyDamage DamageEvent;
+    public NavMeshAgent NavAgent;
+    public bool CanNavigate;
+    private GameObject Target; 
 
     void Start()
     {
-        onTriggerEnterEvent.onTriggerEnter.AddListener(DamageTrigger);
+        DamageEvent.onTriggerEnter.AddListener(DamageTrigger);
+        StartCoroutine(ManagerLinking());
     }
 
-    // Update is called once per frame
-    void Update()
+    private IEnumerator ManagerLinking()
     {
-        
+        yield return null;
+        BudsManager.BudsManagerInstance.NewEnemy(this);
+        NewTarget();
+    }
+
+    public void NewTarget()
+    {
+        Target = BudsManager.BudsManagerInstance.GetClosestBud(this, out CanNavigate);
+        print(Target);
+        if (CanNavigate)
+        {
+            NavAgent.destination = Target.transform.position;
+        }
     }
 
     void IDamageable.Death()
     {
         //Play VFX or something
-        onTriggerEnterEvent.onTriggerEnter.RemoveListener(DamageTrigger);
+        BudsManager.BudsManagerInstance.EnemyKilled(this);
+        DamageEvent.onTriggerEnter.RemoveListener(DamageTrigger);
         Destroy(gameObject);
     }
 

@@ -1,45 +1,105 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+
+[System.Serializable]
+public struct EnemyTracker
+{
+    public Enemy EnemyTracking;
+    public GameObject BudTracked;
+}
 
 public class BudsManager : MonoBehaviour
 {
     public List<GameObject> BudsList;
     public static BudsManager BudsManagerInstance;
-
+    public List<EnemyTracker> EnemyTrackerList;
+    //Initializer
+    private EnemyTracker EnemyStruct = new EnemyTracker();
     private void Awake()
     {
         if (BudsManagerInstance != null) { Destroy(gameObject); }
         BudsManagerInstance = this;
     }
 
-    public Vector3 GetClosestBud(Vector3 Position, out bool success)
+    public void NewEnemy(Enemy enemy)
     {
-        if (BudsList.Count == 0) { success = false; return Vector3.zero;}
+        EnemyStruct.EnemyTracking = enemy;
+        EnemyStruct.BudTracked = gameObject;
+        EnemyTrackerList.Add(EnemyStruct);
+    }
 
-        float closestDistance = Vector3.SqrMagnitude(BudsList[0].transform.position - Position);
+    public GameObject GetClosestBud(Enemy enemyRef, out bool success)
+    {
+        if (BudsList.Count == 0) { success = false; return null;}
+
+        float closestDistance = float.PositiveInfinity;
         int closestIndex = 0;
 
-        for (int i = 1; i < BudsList.Count-1; i++)
+        for (int i = 0; i < BudsList.Count; i++)
         {
-            float localDistance = Vector3.SqrMagnitude(BudsList[i].transform.position - Position);
+            float localDistance = Vector3.SqrMagnitude(enemyRef.transform.position - BudsList[i].transform.position);
             if (closestDistance > localDistance)
             {
                 closestDistance = localDistance;
             }
         }
-        success = true; return BudsList[closestIndex].transform.position;
+
+        int enemyIndex = FindEnemy(enemyRef);
+        if (enemyIndex >= 0)
+        {
+            EnemyStruct.EnemyTracking = enemyRef;
+            EnemyStruct.BudTracked = BudsList[closestIndex];
+            EnemyTrackerList[enemyIndex] = EnemyStruct;
+        }
+
+        success = true; return BudsList[closestIndex];
     }
 
-    public void RemoveFromList(GameObject item)
+    public void BudDestroyed(GameObject item)
     {
-        for (int i = 1; i < BudsList.Count - 1; i++)
+        for (int i = 0; i < BudsList.Count; i++)
         {
             if (item == BudsList[i])
             {
                 BudsList.RemoveAt(i);
+                EnemyListUpdater(item);
                 break;
             }
         }
+    }
+
+    private void EnemyListUpdater(GameObject bud)
+    {
+        for (int i = 0; i < EnemyTrackerList.Count; i++)
+        {
+            if (bud == EnemyTrackerList[i].BudTracked)
+            {
+                EnemyTrackerList[i].EnemyTracking.NewTarget();
+                break;
+            }
+        }
+    }
+
+    public void EnemyKilled(Enemy deadEnemy)
+    {
+        for (int i = 0; i < EnemyTrackerList.Count; i++)
+        {
+            if (deadEnemy == EnemyTrackerList[i].EnemyTracking)
+            {
+                EnemyTrackerList.RemoveAt(i);
+                break;
+            }
+        }
+    }
+    public int FindEnemy(Enemy localEnemy)
+    {
+        for (int i = 0; i < EnemyTrackerList.Count; i++)
+        {
+            if (localEnemy == EnemyTrackerList[i].EnemyTracking)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 }
