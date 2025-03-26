@@ -5,6 +5,7 @@ public class EnemyManager : MonoBehaviour
 {
     public static EnemyManager EnemyManagerInstance;
     public List<BoxSpawner> Spawners;
+    public float SpawnRateByMinutes;
     private float TotalWeight;
 
     public GameObject EnemyToSpawn;
@@ -16,6 +17,7 @@ public class EnemyManager : MonoBehaviour
     {
         if (EnemyManagerInstance != null) { Destroy(gameObject); }
         EnemyManagerInstance = this;
+        SpawnRateByMinutes /= 60;
     }
 
     public void AddASpawner(BoxSpawner SpawnerInstance, float Weight)
@@ -26,11 +28,10 @@ public class EnemyManager : MonoBehaviour
 
     void Update()
     {
-        TimerProbability += Time.deltaTime * SpawnCurve.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count);
+        TimerProbability += Time.deltaTime * SpawnCurve.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count) * SpawnRateByMinutes;
         if (TimerProbability > 1.0f)
         {
             TimerProbability--;
-            //int Weightindex = (int)Mathf.Ceil(Random.Range(0, TotalWeight));
             float Weightindex = Random.Range(0, TotalWeight);
             float LocalWeight = 0.0f;
             for (int i = 0; i < Spawners.Count; i++)

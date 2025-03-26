@@ -14,6 +14,9 @@ namespace _Scripts.Player
         [SerializeField] private GameObject mainMenu;
         [SerializeField] private GameObject pauseMenu;
 
+        [SerializeField] private Transform CameraMenuAnchor;
+        [SerializeField] private Transform CameraGameAnchor;
+
         private bool _gameStarted;
 
         private void Awake()
@@ -23,6 +26,7 @@ namespace _Scripts.Player
             {
                 Instance = this;
             }
+            CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
         }
 
         public void StartGame()
@@ -30,6 +34,7 @@ namespace _Scripts.Player
             _gameStarted = true;
             inputManager.EnableJoining();
             mainMenu.SetActive(false);
+            CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
         }
 
         public void EndGame()
@@ -41,6 +46,7 @@ namespace _Scripts.Player
                 Destroy(character);
             }
             characters.Clear();
+            CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
             mainMenu.SetActive(true);
         }
 
