@@ -74,6 +74,8 @@ public class Player : MonoBehaviour
 
     public void SetLook(InputAction.CallbackContext ctx)
     {
+        Debug.Log(ctx.control.device.description.deviceClass);
+        if(ctx.control.device.description.deviceClass == "Mouse") return;
         var lookDirection = ctx.ReadValue<Vector2>();
 
         if (lookDirection != Vector2.zero)
