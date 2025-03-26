@@ -1,16 +1,9 @@
+using System;
 using UnityEngine;
 
-public class MainBud : MonoBehaviour
+public class MainBud : Bud
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
