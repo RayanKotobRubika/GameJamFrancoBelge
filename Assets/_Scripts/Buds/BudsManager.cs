@@ -38,9 +38,10 @@ public class BudsManager : MonoBehaviour
         for (int i = 0; i < BudsList.Count; i++)
         {
             float localDistance = Vector3.SqrMagnitude(enemyRef.transform.position - BudsList[i].transform.position);
-            if (closestDistance > localDistance)
+            if (localDistance < closestDistance)
             {
                 closestDistance = localDistance;
+                closestIndex = i;
             }
         }
 

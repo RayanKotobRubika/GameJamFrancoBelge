@@ -28,7 +28,6 @@ public class Enemy : MonoBehaviour, IDamageable
     public void NewTarget()
     {
         Target = BudsManager.BudsManagerInstance.GetClosestBud(this, out CanNavigate);
-        print(Target);
         if (CanNavigate)
         {
             NavAgent.destination = Target.transform.position;
