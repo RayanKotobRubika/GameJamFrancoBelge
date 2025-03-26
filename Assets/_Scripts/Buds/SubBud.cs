@@ -17,11 +17,23 @@ public class SubBud : Bud
     
     protected override void SpawnFlower()
     {
-        Vector2 circlePos = Random.insideUnitCircle * spawnRadius;
-        Vector3 pos = new Vector3(circlePos.x, 0, circlePos.y);
-        pos += transform.position;
+        base.SpawnFlower();
+        
+        Vector3 pos = RandomPointInAnnulus(transform.position, budRadius, spawnRadius);
         
         float rand = Random.Range(0, 100);
         Instantiate(rand <= _specialFlowersSpawnRate ? _specialFlower : _defaultFlower, pos, Quaternion.identity);
+    }
+    
+    public Vector3 RandomPointInAnnulus(Vector3 origin, float minRadius, float maxRadius) {
+        float angle = Random.value * Mathf.PI * 2f;
+        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+    
+        float minRadiusSquared = minRadius * minRadius;
+        float maxRadiusSquared = maxRadius * maxRadius;
+        float distance = Mathf.Sqrt(Random.value * (maxRadiusSquared - minRadiusSquared) + minRadiusSquared);
+    
+        Vector3 position = new Vector3(direction.x, 0, direction.y) * distance;
+        return origin + position;
     }
 }

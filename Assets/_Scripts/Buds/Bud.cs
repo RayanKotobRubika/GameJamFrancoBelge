@@ -5,7 +5,9 @@ using Random = UnityEngine.Random;
 
 public class Bud : MonoBehaviour
 {
-    [SerializeField]protected int level;
+    [Header("General")]
+    [SerializeField] protected int level;
+    [SerializeField] protected float budRadius;
     protected List<Flower> flowers = new List<Flower>();
 
     [SerializeField] protected float spawnRadius;

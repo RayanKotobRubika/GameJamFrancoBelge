@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class MainBud : Bud
 {
-    private void Awake()
+    protected override void SpawnFlower()
     {
+        base.SpawnFlower();
     }
 }
