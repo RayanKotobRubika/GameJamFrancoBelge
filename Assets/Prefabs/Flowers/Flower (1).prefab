@@ -47,10 +47,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a637a9dd8f60a8041bbd4f2dd1e76968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Level>k__BackingField: 0
   _meshRenderer: {fileID: 6360260790651338701}
   _collider: {fileID: 1277439934201402817}
   _rigidbody: {fileID: -3788914575301237578}
   _lifeSpan: 10
+  _damage: 1
   _scaleTime: 0.25
 --- !u!135 &1277439934201402817
 SphereCollider:
