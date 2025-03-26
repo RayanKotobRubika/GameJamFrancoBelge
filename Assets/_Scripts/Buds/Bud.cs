@@ -7,10 +7,10 @@ public class Bud : MonoBehaviour
 {
     [Header("General")]
     [SerializeField] protected int level;
-    [SerializeField] protected float budRadius;
     protected List<Flower> flowers = new List<Flower>();
 
-    [SerializeField] protected float spawnRadius;
+    [Header("Flowers")]
+    [SerializeField] protected Vector2 spawnRadius;
     [SerializeField] private Vector2 _flowerSpawnWindow = new Vector2(3f, 5f);
     private float _spawnTimer;
     [SerializeField] private int _maxFlowers = 10;

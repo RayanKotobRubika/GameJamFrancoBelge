@@ -19,7 +19,7 @@ public class SubBud : Bud
     {
         base.SpawnFlower();
         
-        Vector3 pos = RandomPointInAnnulus(transform.position, budRadius, spawnRadius);
+        Vector3 pos = RandomPointInAnnulus(transform.position, spawnRadius.x, spawnRadius.y);
         
         float rand = Random.Range(0, 100);
         Instantiate(rand <= _specialFlowersSpawnRate ? _specialFlower : _defaultFlower, pos, Quaternion.identity);
