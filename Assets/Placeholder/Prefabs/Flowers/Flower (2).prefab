@@ -50,6 +50,7 @@ MonoBehaviour:
   _meshRenderer: {fileID: 484639974140021197}
   _collider: {fileID: 679444551778820361}
   _rigidbody: {fileID: 5663504315469083442}
+  _lifeSpan: 10
   _scaleTime: 0.25
 --- !u!135 &679444551778820361
 SphereCollider:

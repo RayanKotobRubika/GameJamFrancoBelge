@@ -25,7 +25,7 @@ public class SubBud : Bud
         Instantiate(rand <= _specialFlowersSpawnRate ? _specialFlower : _defaultFlower, pos, Quaternion.identity);
     }
     
-    public Vector3 RandomPointInAnnulus(Vector3 origin, float minRadius, float maxRadius) {
+    private Vector3 RandomPointInAnnulus(Vector3 origin, float minRadius, float maxRadius) {
         float angle = Random.value * Mathf.PI * 2f;
         Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
     
