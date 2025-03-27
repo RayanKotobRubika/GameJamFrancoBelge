@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Vector2 = UnityEngine.Vector2;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamageable
 {
     private Vector3 PlayerMovementInput;
     private Camera MainCamera;
@@ -117,5 +117,16 @@ public class Player : MonoBehaviour
     {
         _activeFlower.Plant();
         _activeFlower = null;
+    }
+
+    /// Interface \\\
+    public int HealthPoints { get; set; }
+    public int Damage { get; set; }
+    //Respawn
+    public void GetDamage(int damage) { Death(); }
+    public void Death()
+    {
+        transform.position = Vector3.zero;
+        _playerInventory.EmptyMaterials();
     }
 }
