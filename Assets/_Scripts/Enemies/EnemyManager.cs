@@ -12,8 +12,10 @@ public class EnemyManager : MonoBehaviour
     public GameObject EnemyToSpawn;
 
 
-    public AnimationCurve SpawnCurve;
     public float TimerProbability;
+    public AnimationCurve SpawnCurveByBuds;
+    public AnimationCurve SpawnMultiplierByLevelTime;
+    public float LevelTimer;
     private void Awake()
     {
         if (EnemyManagerInstance != null) { Destroy(gameObject); }
@@ -30,8 +32,11 @@ public class EnemyManager : MonoBehaviour
     void Update()
     {
         if (MenuManager.Instance.CurrentGameState != GameState.Game) return;
-        
-        TimerProbability += Time.deltaTime * SpawnCurve.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count) * SpawnRateByMinutes;
+
+        LevelTimer += Time.deltaTime;
+
+        float EvaluateMultiplier = SpawnMultiplierByLevelTime.Evaluate(LevelTimer) * SpawnCurveByBuds.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count);
+        TimerProbability += Time.deltaTime * EvaluateMultiplier *  SpawnRateByMinutes;
         if (TimerProbability > 1.0f)
         {
             TimerProbability--;

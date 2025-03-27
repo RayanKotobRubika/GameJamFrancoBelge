@@ -175,7 +175,14 @@ MonoBehaviour:
   Spawners: []
   SpawnRateByMinutes: 6
   EnemyToSpawn: {fileID: 1811674472867892176, guid: 512507a3736fbcc41a424d63d9e02dc6, type: 3}
-  SpawnCurve:
+  TimerProbability: 0
+  SpawnCurveByBuds:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  SpawnMultiplierByLevelTime:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -185,21 +192,12 @@ MonoBehaviour:
       outSlope: 0
       tangentMode: 136
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 2
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 136
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  TimerProbability: 0
+  LevelTimer: 0
 --- !u!1 &1960225297699902148
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,8 +515,6 @@ MonoBehaviour:
   mainMenu: {fileID: 5919211078759564116}
   victoryScreen: {fileID: 6978393212200640829}
   pauseMenu: {fileID: 7526743168251301939}
-  CameraMenuAnchor: {fileID: 8481714209190047008}
-  CameraGameAnchor: {fileID: 8074023083407509576}
   StartButton: {fileID: 8627275853759218181}
   PauseButton: {fileID: 3616121352977816834}
   VictoryButton: {fileID: 2957743894132132298}

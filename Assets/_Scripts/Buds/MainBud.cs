@@ -84,6 +84,7 @@ public class MainBud : Bud
         
         var audioList = AudioList.Instance;
         audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
+        EnemyManager.EnemyManagerInstance.LevelTimer = 0;
     }
 
     private void RefreshBudDisplay()
