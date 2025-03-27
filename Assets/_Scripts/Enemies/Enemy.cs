@@ -99,17 +99,27 @@ public class Enemy : MonoBehaviour, IDamageable
         Destroy(gameObject);
     }
 
+    public UpdateFramerate slowMo;
     void DamageTrigger(Collider collision)
     {
         if (collision.gameObject.GetComponent<IDamageable>() != null && collision.gameObject.tag != "Enemy")
         {
             Anim.Play("swordslash");
+            StartCoroutine(slowMo.SetupAnim());
+            StartCoroutine(StopSlashing());
             
             collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
             if (collision.gameObject.tag == "Player") return;
             
             StartCoroutine(KYS());
         }
+    }
+
+    private IEnumerator StopSlashing()
+    {
+        yield return new WaitForSeconds(1.25f);
+        Anim.Play("RobotWalk");
+        StartCoroutine(slowMo.SetupAnim());
     }
 
     IEnumerator KYS()

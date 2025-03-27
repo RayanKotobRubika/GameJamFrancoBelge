@@ -107,6 +107,7 @@ MonoBehaviour:
   DamageEvent: {fileID: 1254069956834124445}
   NavAgent: {fileID: 4705727694992520059}
   CanNavigate: 1
+  slowMo: {fileID: 8018406114478629829}
 --- !u!195 &4705727694992520059
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -322,3 +323,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   VfxPrefab: {fileID: 3253289732551136424, guid: 0d52a9a76e97ba84fba070d457b0512e, type: 3}
+--- !u!114 &8018406114478629829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2003230633968214982, guid: b6dedb994e75ba2449eb4f6d66a199a1, type: 3}
+  m_PrefabInstance: {fileID: 8398085503853428739}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6385982857155633269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d4ea8d86d88254faadc2800bb84d3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

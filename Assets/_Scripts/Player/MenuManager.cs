@@ -153,7 +153,7 @@ namespace _Scripts.Player
             if (!_gameStarted) return;
             
             pauseMenu.SetActive(!pauseMenu.activeSelf);
-            AudioList.Instance.PauseMusic(pauseMenu.activeSelf);
+            AudioList.Instance.PauseMusic(!pauseMenu.activeSelf);
             CurrentGameState = pauseMenu.activeSelf ? GameState.Paused : GameState.Game;
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
             PauseButton.Select();
