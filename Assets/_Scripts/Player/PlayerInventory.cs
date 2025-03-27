@@ -11,7 +11,7 @@ public class PlayerInventory : MonoBehaviour
 
     private void Awake()
     {
-        MaxFlowerAmount--;
+        //MaxFlowerAmount--;
     }
 
     public bool AddFlower(Flower flower)

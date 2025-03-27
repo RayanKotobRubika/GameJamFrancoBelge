@@ -20,6 +20,7 @@ public class ThunderFlower : Flower
             
             enemy.Stun(_stunDuration);
             // Could Damage Here
+            enemy.GetDamage(damage);
             
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.flowerImpactYellow,audioList.flowerImpactYellowVolume);
