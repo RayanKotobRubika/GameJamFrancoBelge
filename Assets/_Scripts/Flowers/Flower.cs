@@ -34,7 +34,11 @@ public class Flower : MonoBehaviour
             bool succeded = _playerInventory.AddFlower(this);
             
             if (succeded && _playerInventory.Flowers.Count > 0)
+            {
+                var audioList = AudioList.Instance;
+                audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
                 Deactivate();
+            }
         }
     }
 
@@ -46,8 +50,6 @@ public class Flower : MonoBehaviour
             
         _playerInventory = playerInventory;
         FlowerState = FlowerState.Pickable;
-        var audioList = AudioList.Instance;
-        audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
     }
     
     protected virtual void OnTriggerExit(Collider other)
