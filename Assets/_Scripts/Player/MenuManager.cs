@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Scripts.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -60,6 +61,9 @@ namespace _Scripts.Player
             inputManager.EnableJoining();
             mainMenu.SetActive(false);
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
+            
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
         }
 
         public void WinGame()
@@ -95,10 +99,13 @@ namespace _Scripts.Player
             mainMenu.SetActive(true);
             CurrentGameState = GameState.Menu;
             StartButton.Select();
+            
+            PlayUISound();
         }
         
         public void QuitGame()
         {
+            PlayUISound();
             Application.Quit();
         }
 
@@ -110,12 +117,20 @@ namespace _Scripts.Player
             CurrentGameState = pauseMenu.activeSelf ? GameState.Paused : GameState.Game;
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
             PauseButton.Select();
+            
+            PlayUISound();
         }
 
         public void QuitToMenu()
         {
             Pause();
             EndGame();
+        }
+
+        private void PlayUISound()
+        {
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.menuClick,audioList.menuClickVolume);
         }
     }
 }

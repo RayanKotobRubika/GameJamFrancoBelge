@@ -181,13 +181,31 @@ MonoBehaviour:
   musicAudioSource1: {fileID: 3222864229920008527}
   fadeMusicDuration: 2
   mainTheme: {fileID: 0}
-  mainVolume: 0
-  uiClick: {fileID: 0}
-  uiClickVolume: 0
-  flowerThrow: {fileID: 0}
-  flowerThrowVolume: 0
-  plantingBud: {fileID: 0}
-  plantingBudVolume: 0
+  mainVolume: 1
+  menuClick: {fileID: 8300000, guid: 8f9b18feb55b5b84fb93382734275be3, type: 3}
+  menuClickVolume: 1
+  flowerPickUp: {fileID: 8300000, guid: 2e7eb7f11afe6174eb17faa977479dab, type: 3}
+  flowerPickUpVolume: 1
+  flowerPlanting: {fileID: 8300000, guid: 4cc61fb3f988ffd4184ea64f0ba061b8, type: 3}
+  flowerPlantingVolume: 1
+  flowerShooting: {fileID: 8300000, guid: 76e85bae1247b2c4f95625c8398d1693, type: 3}
+  flowerShootingVolume: 1
+  flowerImpactCoop: {fileID: 8300000, guid: 970c3ede1e9c86a4d8a4fb5fb5d459a3, type: 3}
+  flowerImpactCoopVolume: 1
+  flowerImpactWhite: {fileID: 8300000, guid: a91dec70dcdf8e5499ee303810fcb58c, type: 3}
+  flowerImpactWhiteVolume: 1
+  flowerImpactRed: {fileID: 8300000, guid: 2e9d2b2984be81f42b84fb044f466a00, type: 3}
+  flowerImpactRedVolume: 1
+  flowerImpactBlue: {fileID: 8300000, guid: 1b76e23c6c2fb7c4181834fa872f85be, type: 3}
+  flowerImpactBlueVolume: 1
+  flowerImpactYellow: {fileID: 8300000, guid: 9b4458ba742c718468238e3b4c2641ce, type: 3}
+  flowerImpactYellowVolume: 1
+  enemyMaterialPickUp: {fileID: 8300000, guid: 2e7eb7f11afe6174eb17faa977479dab, type: 3}
+  enemyMaterialPickUpVolume: 1
+  treePickUpMaterial: {fileID: 8300000, guid: d38f5e11ac4d87f4a986e41bca047126, type: 3}
+  treePickUpMaterialVolume: 1
+  treeLevelUp: {fileID: 8300000, guid: 2bd147e6e527c0a44846098df402608f, type: 3}
+  treeLevelUpVolume: 1
 --- !u!82 &1562468299571507995
 AudioSource:
   m_ObjectHideFlags: 0
@@ -200,7 +218,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
