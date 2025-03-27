@@ -39,6 +39,14 @@ public class BudsManager : MonoBehaviour
         EnemyStruct.BudTracked = gameObject;
         EnemyTrackerList.Add(EnemyStruct);
     }
+    public void NewBud(GameObject bud)
+    {
+        BudsList.Add(bud);
+        for (int i = 0; i < EnemyTrackerList.Count; i++)
+        {
+            EnemyTrackerList[i].EnemyTracking.NewTarget();
+        }
+    }
 
     public GameObject GetClosestBud(Enemy enemyRef, out bool success)
     {
@@ -88,7 +96,6 @@ public class BudsManager : MonoBehaviour
             if (bud == EnemyTrackerList[i].BudTracked)
             {
                 EnemyTrackerList[i].EnemyTracking.NewTarget();
-                break;
             }
         }
     }
