@@ -84,6 +84,7 @@ public class Flower : MonoBehaviour
     {
         Instantiate(BudsManager.Instance.SubBudsPerLevel[Level], _playerInventory.transform.position, Quaternion.identity);
         Destroy(gameObject);
+        _playerInventory.EmptyFlowers();
         var audioList = AudioList.Instance;
         audioList.PlayOneShot(audioList.flowerPlanting,audioList.flowerPlantingVolume);
     }

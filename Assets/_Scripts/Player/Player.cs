@@ -87,7 +87,7 @@ public class Player : MonoBehaviour, IDamageable
 
     public void Plant(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || _activeFlower == null) return;
+        if (!ctx.performed || _activeFlower == null || _playerInventory.Flowers.Count < _playerInventory.MaxFlowerAmount) return;
 
         PlantBud();
     }
