@@ -519,22 +519,16 @@ MonoBehaviour:
   - {fileID: 1587035620608574059, guid: a723462629900cb4197fe0e772365b12, type: 3}
   - {fileID: 1495330420792531512, guid: 1d6bf68090f49dc4eaac53d654a9dc0a, type: 3}
   - {fileID: 3383991368257067668, guid: 10f0e3841a34e7247a85bf92d10aee48, type: 3}
-  - {fileID: 4872973917360565779, guid: 2be602aafad3da14eab61a1f852b1431, type: 3}
-  - {fileID: 2743447263638775837, guid: b05ac2ff127b251429845260722b0822, type: 3}
   SubBudSpecialFlowersSpawnRates:
-  - 50
+  - 100
+  - 40
+  - 30
+  - 20
+  MainBudFlowersSpawnRates:
   - 40
   - 30
   - 20
   - 10
-  - 10
-  MainBudFlowersSpawnRates:
-  - 50
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
 --- !u!114 &9056291228704142620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -547,7 +541,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360174f800c99464f912ff7144823ae1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SubBudsPerLevel: []
+  SubBudsPerLevel:
+  - {fileID: 2761045162881280755, guid: 667f85fdb6e101c4d8af90595f19122a, type: 3}
+  - {fileID: 4704585741418315022, guid: 6b0e2cf164cd0754986aa95716cb9505, type: 3}
+  - {fileID: 6018779974108012290, guid: 5ecb4fde81a71284e96c8b3fdc0b7733, type: 3}
+  - {fileID: 5624817782732767448, guid: dd8f86abd7124794892ec9270fcb9fc9, type: 3}
   BudsList: []
   EnemyTrackerList: []
 --- !u!1 &2176702917748496311

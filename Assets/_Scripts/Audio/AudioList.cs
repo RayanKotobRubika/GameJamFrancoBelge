@@ -51,7 +51,7 @@ namespace _Scripts.Audio
             else
             {
                 Instance = this;
-                DontDestroyOnLoad(gameObject);
+                //DontDestroyOnLoad(gameObject);
             }
         }
         
