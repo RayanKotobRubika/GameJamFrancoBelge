@@ -100,7 +100,7 @@ MonoBehaviour:
   _collider: {fileID: 679444551778820361}
   _rigidbody: {fileID: 5663504315469083442}
   _lifeSpan: 10
-  damage: 1
+  damage: 2
   _scaleTime: 0.25
   _aoeRadius: 5
 --- !u!1 &5915399539664207732
