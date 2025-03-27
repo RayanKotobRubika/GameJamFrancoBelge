@@ -84,7 +84,7 @@ public class Player : MonoBehaviour, IDamageable
 
     public void Pickup()
     {
-        Anim.Play("Pickup");
+        //Anim.Play("Pickup");
     }
     
     public void Attack(InputAction.CallbackContext ctx)
@@ -92,7 +92,7 @@ public class Player : MonoBehaviour, IDamageable
         if (!ctx.performed || _activeFlower == null) return;
 
         ShootFlower();
-        Anim.Play("Throw");
+       // Anim.Play("Throw");
     }
 
     void FixedUpdate()
@@ -136,7 +136,7 @@ public class Player : MonoBehaviour, IDamageable
         if (!ctx.performed || _activeFlower == null || _playerInventory.Flowers.Count < _playerInventory.MaxFlowerAmount) return;
 
         PlantBud();
-        Anim.Play("Plant");
+        //Anim.Play("Plant");
     }
     
     public void PauseGame(InputAction.CallbackContext ctx)

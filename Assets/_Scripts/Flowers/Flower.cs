@@ -44,10 +44,10 @@ public class Flower : MonoBehaviour
         
         if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
             
-            _playerInventory = playerInventory;
-            FlowerState = FlowerState.Pickable;
-            var audioList = AudioList.Instance;
-            audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
+        _playerInventory = playerInventory;
+        FlowerState = FlowerState.Pickable;
+        var audioList = AudioList.Instance;
+        audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
     }
     
     protected virtual void OnTriggerExit(Collider other)

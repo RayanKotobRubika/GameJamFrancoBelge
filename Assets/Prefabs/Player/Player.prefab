@@ -449,6 +449,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AttackSocket: {fileID: 9044484684675608326}
   _throwStrength: 12
+  Anim: {fileID: 0}
   Xintensity: 0.066
   Yintensity: 0.173
   XRotIntensity: 11.5
@@ -697,6 +698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11fcb332b7530904bb213c204a41d233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerRef: {fileID: 5844085524700182110}
 --- !u!1 &7585738427240690696
 GameObject:
   m_ObjectHideFlags: 0
@@ -1127,6 +1129,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 867382026834920571}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3110511922177980489
 PrefabInstance:
   m_ObjectHideFlags: 0
