@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Scripts.Player;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,7 +27,8 @@ public class Bud : MonoBehaviour, IDamageable
 
     protected virtual void Update()
     {
-        HandleFlowerSpawn();
+        if (MenuManager.Instance.CurrentGameState == GameState.Game)
+            HandleFlowerSpawn();
     }
 
     private void HandleFlowerSpawn()
@@ -48,8 +50,17 @@ public class Bud : MonoBehaviour, IDamageable
     {
         _spawnTimer = Random.Range(_flowerSpawnWindow.x, _flowerSpawnWindow.y);
     }
+    
+    public void GetDamage(int damage)
+    {
+        HealthPoints -= damage;
+        if (HealthPoints <= 0)
+        {
+            Death();
+        }
+    }
 
-    void IDamageable.Death()
+    private void Death()
     {
         //Play VFX or something
         BudsManager.BudsManagerInstance.BudDestroyed(gameObject);

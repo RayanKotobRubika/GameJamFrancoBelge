@@ -1,12 +1,24 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace _Scripts.Player
 {
+    public enum GameState
+    {
+        Menu,
+        Game,
+        Paused,
+        End
+    }
+    
+    
     public class MenuManager : MonoBehaviour
     {
         public static MenuManager Instance;
+        
+        public GameState CurrentGameState { get; private set; } = GameState.Menu;
 
         public List<GameObject> characters;
         
@@ -30,12 +42,29 @@ namespace _Scripts.Player
             CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
         }
 
+        private void Update()
+        {
+            Time.timeScale = CurrentGameState == GameState.Menu ? 0 : 1;
+        }
+
         public void StartGame()
         {
             _gameStarted = true;
+            CurrentGameState = GameState.Game;
             inputManager.EnableJoining();
             mainMenu.SetActive(false);
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
+        }
+
+        public void WinGame()
+        {
+            CurrentGameState = GameState.End;
+        }
+
+        public void LoseGame()
+        {
+            CurrentGameState = GameState.End;
+            
         }
 
         public void EndGame()
@@ -55,6 +84,7 @@ namespace _Scripts.Player
         {
             victoryScreen.SetActive(false);
             mainMenu.SetActive(true);
+            CurrentGameState = GameState.Menu;
         }
         
         public void QuitGame()
@@ -67,6 +97,7 @@ namespace _Scripts.Player
             if (!_gameStarted) return;
             
             pauseMenu.SetActive(!pauseMenu.activeSelf);
+            CurrentGameState = pauseMenu.activeSelf ? GameState.Paused : GameState.Game;
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
         }
 
