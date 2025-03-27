@@ -434,7 +434,7 @@ Transform:
   - {fileID: 6826809774977149961}
   - {fileID: 3215705792929095586}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0.049, y: 0.043, z: 0.174}
 --- !u!114 &5844085524700182110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1127,7 +1127,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 867382026834920571}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3110511922177980489
 PrefabInstance:
   m_ObjectHideFlags: 0
