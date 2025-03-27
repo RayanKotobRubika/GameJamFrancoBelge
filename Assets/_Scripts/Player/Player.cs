@@ -12,11 +12,14 @@ public class Player : MonoBehaviour, IDamageable
     private Vector3 PlayerMovementInput;
     private Camera MainCamera;
     private Rigidbody Rigidbody;
+    private Vector3 _startPos;
     [SerializeField] private GameObject AttackSocket;
     
     [SerializeField] private float _throwStrength;
     private Flower _activeFlower;
     private PlayerInventory _playerInventory;
+
+    [SerializeField] private Animator Anim;
 
     [Header(("HeadBobbing"))] 
     [Range(0,1)] public float Xintensity;
@@ -33,6 +36,8 @@ public class Player : MonoBehaviour, IDamageable
     private void Awake()
     {
         _playerInventory = GetComponent<PlayerInventory>();
+
+        _startPos = transform.position;
 
         //Hat.GetMaterials(HatMaterials);
         //print(HatMaterials);
@@ -52,8 +57,6 @@ public class Player : MonoBehaviour, IDamageable
         MenuManager.Instance.characters.Add(gameObject);
 
         Hat.GetMaterials(HatMaterials);
-        //print(HatMaterials);
-        print("HatMaterials");
     }
 
     void Update()
@@ -78,12 +81,18 @@ public class Player : MonoBehaviour, IDamageable
         //Hat.SetVector("_Position", new Vector3(Mathf.Cos(BobTimer) * Xintensity, Mathf.Sin(BobTimer) * Yintensity, 0));
 
     }
+
+    public void Pickup()
+    {
+        Anim.Play("Pickup");
+    }
     
     public void Attack(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed || _activeFlower == null) return;
 
         ShootFlower();
+        Anim.Play("Throw");
     }
 
     void FixedUpdate()
@@ -127,6 +136,7 @@ public class Player : MonoBehaviour, IDamageable
         if (!ctx.performed || _activeFlower == null || _playerInventory.Flowers.Count < _playerInventory.MaxFlowerAmount) return;
 
         PlantBud();
+        Anim.Play("Plant");
     }
     
     public void PauseGame(InputAction.CallbackContext ctx)
@@ -163,7 +173,7 @@ public class Player : MonoBehaviour, IDamageable
     public void GetDamage(int damage) { Death(); }
     public void Death()
     {
-        transform.position = Vector3.zero;
+        transform.position = _startPos;
         _playerInventory.EmptyMaterials();
     }
 }

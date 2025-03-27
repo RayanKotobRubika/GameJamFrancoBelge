@@ -85,7 +85,7 @@ public class Flower : MonoBehaviour
     public void Plant()
     {
         var budPosition = BudsManager.Instance.SubBudsPerLevel[Level].transform.position;
-        budPosition = new Vector3(_playerInventory.transform.position.x, budPosition.y,
+        budPosition = new Vector3(_playerInventory.transform.position.x, budPosition.y + _playerInventory.transform.position.y,
             _playerInventory.transform.position.z);
         Instantiate(BudsManager.Instance.SubBudsPerLevel[Level], budPosition, Quaternion.identity);
         Destroy(gameObject);
