@@ -140,8 +140,6 @@ public class MainBud : Bud
 
     private void RefreshBudDisplay()
     {
-        
-        
         foreach (GameObject visual in _stateVisuals)
         {
             visual.SetActive(false);
