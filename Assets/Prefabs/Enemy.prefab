@@ -281,7 +281,7 @@ GameObject:
   - component: {fileID: 2555212455312686331}
   - component: {fileID: 2392482674371824959}
   - component: {fileID: 1254069956834124445}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: DamageArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
