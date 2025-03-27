@@ -28,7 +28,7 @@ public class MainBud : Bud
     {
         base.Update();
 
-        if (MenuManager.Instance.CurrentGameState == GameState.End) return;
+        if (MenuManager.Instance.CurrentGameState == GameState.End || level >= _materialsPerUpgrade.Count) return;
         
         if (_currentMaterials >= _materialsPerUpgrade[level])
             LevelUp();
