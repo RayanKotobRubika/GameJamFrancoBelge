@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _Scripts.Player;
 using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
@@ -28,6 +29,8 @@ public class EnemyManager : MonoBehaviour
 
     void Update()
     {
+        if (MenuManager.Instance.CurrentGameState != GameState.Game) return;
+        
         TimerProbability += Time.deltaTime * SpawnCurve.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count) * SpawnRateByMinutes;
         if (TimerProbability > 1.0f)
         {

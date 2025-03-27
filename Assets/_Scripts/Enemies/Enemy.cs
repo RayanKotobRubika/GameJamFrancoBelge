@@ -68,6 +68,11 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         if (collision.gameObject.GetComponent<IDamageable>() != null && collision.gameObject.tag != "Enemy")
         {
+            if (collision.gameObject.tag == "Player")
+            {
+                collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
+                return;
+            }
             collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
             gameObject.GetComponent<IDamageable>().Death();
         }

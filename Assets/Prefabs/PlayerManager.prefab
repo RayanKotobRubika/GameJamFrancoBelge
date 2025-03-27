@@ -246,10 +246,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Flowers:
-  - {fileID: 2684537411726694710, guid: 28d85bba7f647d04197e4cdb67f58488, type: 3}
-  - {fileID: 1587035620608574059, guid: a723462629900cb4197fe0e772365b12, type: 3}
-  - {fileID: 1495330420792531512, guid: 1d6bf68090f49dc4eaac53d654a9dc0a, type: 3}
-  - {fileID: 3383991368257067668, guid: 10f0e3841a34e7247a85bf92d10aee48, type: 3}
+  - {fileID: 8067606156240335462, guid: 28d85bba7f647d04197e4cdb67f58488, type: 3}
+  - {fileID: 4923923747170574130, guid: a723462629900cb4197fe0e772365b12, type: 3}
+  - {fileID: 6075513447791380867, guid: 1d6bf68090f49dc4eaac53d654a9dc0a, type: 3}
+  - {fileID: 8935798615129374599, guid: 10f0e3841a34e7247a85bf92d10aee48, type: 3}
   SubBudSpecialFlowersSpawnRates:
   - 100
   - 40
