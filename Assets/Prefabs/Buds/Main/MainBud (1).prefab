@@ -138,7 +138,7 @@ MonoBehaviour:
   spawnRadius: {x: 2, y: 5}
   _flowerSpawnWindow: {x: 3, y: 5}
   _maxFlowers: 10
-  _materialsPerUpgrade: 14000000190000001e0000002300000028000000
+  _materialsPerUpgrade: 050000000f000000190000002300000032000000
   _currentMaterials: 0
   LevelDifficultyMultiplier: 1
   materialPrefabNoLogic: {fileID: 3426707808923034233, guid: 3ca5d360bf6c4a74a9cc0fd514615c87, type: 3}
@@ -187,5 +187,5 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2
+  m_Radius: 3
   m_Center: {x: 0, y: 0, z: 0}
