@@ -69,12 +69,18 @@ namespace _Scripts.Player
         public void WinGame()
         {
             CurrentGameState = GameState.End;
+            
+            // WIN VISUAL IN GAME
+            
             Debug.Log("Win");
         }
 
         public void LoseGame()
         {
             CurrentGameState = GameState.End;
+            
+            // LOSE VISUAL IN GAME
+            
             Debug.Log("Lose");
             
         }
@@ -91,6 +97,8 @@ namespace _Scripts.Player
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
             victoryScreen.SetActive(true);
             VictoryButton.Select();
+            
+            // CLEAR THINGS
         }
 
         public void QuitVictoryScreen()
