@@ -59,7 +59,7 @@ namespace _Scripts.Player
 
         private void Update()
         {
-            Time.timeScale = CurrentGameState == GameState.Menu ? 0 : 1;
+            Time.timeScale = CurrentGameState == GameState.Paused ? 0 : 1;
         }
 
         public void StartGame()
@@ -130,6 +130,8 @@ namespace _Scripts.Player
 
         public void QuitEndScreen()
         {
+            AudioList.Instance.StopMusic();
+            
             victoryScreen.SetActive(false);
             looseScreen.SetActive(false);
 
@@ -164,7 +166,7 @@ namespace _Scripts.Player
         public void QuitToMenu()
         {
             Pause();
-            EndGame();
+            QuitEndScreen();
         }
 
         private void PlayUISound()
