@@ -31,6 +31,7 @@ namespace _Scripts.Player
         [SerializeField] private GameObject victoryScreen;
         [SerializeField] private GameObject looseScreen;
         [SerializeField] private GameObject pauseMenu;
+        [SerializeField] private GameObject creditMenu;
 
         //[SerializeField] private Transform CameraMenuAnchor;
         //[SerializeField] private Transform CameraGameAnchor;
@@ -39,6 +40,7 @@ namespace _Scripts.Player
         [SerializeField] private Button PauseButton;
         [SerializeField] private Button VictoryButton;
         [SerializeField] private Button LooseButton;
+        [SerializeField] private Button CreditButton;
 
 
         private bool _gameStarted;
@@ -72,6 +74,20 @@ namespace _Scripts.Player
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
             audioList.StartMusic(AudioList.Music.Main,true);
+        }
+
+        public void Credit()
+        {
+            creditMenu.SetActive(true);
+            mainMenu.SetActive(false);
+            CreditButton.Select();
+        }
+
+        public void ReturnToMenuFromCredit()
+        {
+            creditMenu.SetActive(false);
+            mainMenu.SetActive(true);
+            StartButton.Select();
         }
 
         public void WinGame()
