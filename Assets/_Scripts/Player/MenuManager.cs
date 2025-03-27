@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace _Scripts.Player
 {
@@ -18,6 +19,10 @@ namespace _Scripts.Player
         [SerializeField] private Transform CameraMenuAnchor;
         [SerializeField] private Transform CameraGameAnchor;
 
+        [SerializeField] private Button StartButton;
+        [SerializeField] private Button PauseButton;
+        [SerializeField] private Button VictoryButton;
+
         private bool _gameStarted;
 
         private void Awake()
@@ -28,6 +33,7 @@ namespace _Scripts.Player
                 Instance = this;
             }
             CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
+            StartButton.Select();
         }
 
         public void StartGame()
@@ -49,12 +55,14 @@ namespace _Scripts.Player
             characters.Clear();
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
             victoryScreen.SetActive(true);
+            VictoryButton.Select();
         }
 
         public void QuitVictoryScreen()
         {
             victoryScreen.SetActive(false);
             mainMenu.SetActive(true);
+            StartButton.Select();
         }
         
         public void QuitGame()
@@ -68,6 +76,7 @@ namespace _Scripts.Player
             
             pauseMenu.SetActive(!pauseMenu.activeSelf);
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
+            PauseButton.Select();
         }
 
         public void QuitToMenu()
@@ -75,5 +84,6 @@ namespace _Scripts.Player
             Pause();
             EndGame();
         }
+
     }
 }
