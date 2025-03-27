@@ -138,12 +138,18 @@ public class MainBud : Bud
         EnemyManager.EnemyManagerInstance.MainLevel += LevelDifficultyMultiplier;
     }
 
+    private Vector3 _startScale;
     private void RefreshBudDisplay()
     {
-        foreach (GameObject visual in _stateVisuals)
-        {
-            visual.SetActive(false);
-        }
+        _startScale = _stateVisuals[level].transform.localScale;
+        _stateVisuals[level - 1].transform.DOScale(Vector3.zero, tweenDuration).OnComplete(UpscaleBud);
+    }
+
+    private void UpscaleBud()
+    {
+        _stateVisuals[level-1].SetActive(false);
         _stateVisuals[level].SetActive(true);
+        _stateVisuals[level].transform.localScale = Vector3.zero;
+        _stateVisuals[level].transform.DOScale(_startScale, tweenDuration);
     }
 }
