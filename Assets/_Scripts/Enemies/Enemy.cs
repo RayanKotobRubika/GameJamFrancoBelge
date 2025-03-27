@@ -11,6 +11,8 @@ public class Enemy : MonoBehaviour, IDamageable
     [field: SerializeField] public int MaterialsAmount { get; private set; } = 5;
     [SerializeField] private EnemyMaterials _materialsPrefab;
 
+    public Animator Anim;
+
     public EnemyDamage DamageEvent;
     public NavMeshAgent NavAgent;
     public bool CanNavigate;
@@ -93,6 +95,7 @@ public class Enemy : MonoBehaviour, IDamageable
         EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
         em.Amount = MaterialsAmount;
         BudsManager.BudsManagerInstance.EnemyKilled(this);
+        NavAgent.isStopped = true;
         Destroy(gameObject);
     }
 
@@ -100,14 +103,25 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         if (collision.gameObject.GetComponent<IDamageable>() != null && collision.gameObject.tag != "Enemy")
         {
+            Anim.Play("swordslash");
             if (collision.gameObject.tag == "Player")
             {
                 collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
                 return;
             }
             collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
-            gameObject.GetComponent<IDamageable>().Death();
+            StartCoroutine(KYS());
         }
+    }
+
+    IEnumerator KYS()
+    {
+        EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
+        em.Amount = MaterialsAmount;
+        BudsManager.BudsManagerInstance.EnemyKilled(this);
+        NavAgent.isStopped = true;
+        yield return new WaitForSeconds(1.3f);
+        Destroy(gameObject);
     }
 
     public void Slow(float duration, float slowFactor)

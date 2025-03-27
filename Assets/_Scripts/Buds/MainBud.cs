@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _Scripts.Audio;
 using _Scripts.Player;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
@@ -14,6 +15,13 @@ public class MainBud : Bud
     [SerializeField] private List<GameObject> _stateVisuals;
     public int _currentMaterials = 0;
     public float LevelDifficultyMultiplier = 1;
+
+    public GameObject materialPrefabNoLogic;
+    public List<PlayerInventory> closeCharacters;
+    public float timeBetweenPickUp = 0.15f;
+    public float tweenDuration = 0.3f;
+    private float _pickUpTimer;
+    
     private void Awake()
     {
         level = 0;
@@ -32,6 +40,33 @@ public class MainBud : Bud
         
         if (_currentMaterials >= _materialsPerUpgrade[level])
             LevelUp();
+
+        if (closeCharacters.Count == 0) return;
+
+        if (_pickUpTimer>0)
+        {
+            _pickUpTimer -= Time.deltaTime;
+        }
+        else
+        {
+            _pickUpTimer = timeBetweenPickUp;
+            foreach (var character in closeCharacters)
+            {
+                if (character.CurrentMaterials > 0)
+                {
+                    character.RemoveMaterial();
+                    var mat = Instantiate(materialPrefabNoLogic, character.transform);
+                    mat.transform.SetParent(transform);
+                    mat.transform.DOLocalMove(Vector3.zero, tweenDuration).OnComplete(() => RegisterNewMat(mat));
+                }
+            }
+        }
+    }
+
+    private void RegisterNewMat(GameObject newMat)
+    {
+        AddMaterials(1);
+        Destroy(newMat);
     }
 
     protected override void Death()
@@ -68,8 +103,15 @@ public class MainBud : Bud
     {
         if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
         
-        AddMaterials(playerInventory.CurrentMaterials);
-        playerInventory.EmptyMaterials();
+        closeCharacters.Add(playerInventory);
+    }
+    
+    private void OnTriggerExit(Collider other)
+    {
+        if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
+
+        closeCharacters.Remove(playerInventory);
+        if (closeCharacters.Count == 0) _pickUpTimer = 0;
     }
 
     public void AddMaterials(int amount)
