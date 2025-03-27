@@ -8,6 +8,7 @@ public class EnemyManager : MonoBehaviour
     public List<BoxSpawner> Spawners;
     public float SpawnRateByMinutes;
     private float TotalWeight;
+    public float MainLevel;
 
     public GameObject EnemyToSpawn;
 
@@ -35,7 +36,7 @@ public class EnemyManager : MonoBehaviour
 
         LevelTimer += Time.deltaTime;
 
-        float EvaluateMultiplier = SpawnMultiplierByLevelTime.Evaluate(LevelTimer) * SpawnCurveByBuds.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count);
+        float EvaluateMultiplier = SpawnMultiplierByLevelTime.Evaluate(LevelTimer) * SpawnCurveByBuds.Evaluate(BudsManager.BudsManagerInstance.BudsList.Count + MainLevel);
         TimerProbability += Time.deltaTime * EvaluateMultiplier *  SpawnRateByMinutes;
         if (TimerProbability > 1.0f)
         {

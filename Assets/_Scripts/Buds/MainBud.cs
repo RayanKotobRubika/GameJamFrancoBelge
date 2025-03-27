@@ -10,7 +10,7 @@ public class MainBud : Bud
 {
     [SerializeField] private List<int> _materialsPerUpgrade;
     public int _currentMaterials = 0;
-    
+    public float LevelDifficultyMultiplier = 1;
     private void Awake()
     {
         level = 0;
@@ -85,6 +85,7 @@ public class MainBud : Bud
         var audioList = AudioList.Instance;
         audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
         EnemyManager.EnemyManagerInstance.LevelTimer = 0;
+        EnemyManager.EnemyManagerInstance.MainLevel += LevelDifficultyMultiplier;
     }
 
     private void RefreshBudDisplay()
