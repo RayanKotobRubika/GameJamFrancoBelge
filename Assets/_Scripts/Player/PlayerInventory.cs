@@ -9,6 +9,8 @@ public class PlayerInventory : MonoBehaviour
     public List<Flower> Flowers { get; private set; } =  new List<Flower>();
     public int CurrentMaterials { get; private set; } = 0;
 
+    [SerializeField]private Player PlayerRef;
+
     private void Awake()
     {
         //MaxFlowerAmount--;
@@ -19,7 +21,7 @@ public class PlayerInventory : MonoBehaviour
         if (Flowers.Count >= MaxFlowerAmount) return false;
         
         Flowers.Add(flower);
-        
+        PlayerRef.Pickup();
         return true;
 
     }
