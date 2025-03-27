@@ -22,7 +22,8 @@ public class Bud : MonoBehaviour, IDamageable
     private void Start()
     {
         ResetTimer();
-        BudsManager.BudsManagerInstance.BudsList.Add(gameObject);
+        //BudsManager.BudsManagerInstance.BudsList.Add(gameObject);
+        BudsManager.BudsManagerInstance.NewBud(gameObject);
     }
 
     protected virtual void Update()
