@@ -1,14 +1,17 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _Scripts.Audio;
 using _Scripts.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class MainBud : Bud
 {
     [SerializeField] private List<int> _materialsPerUpgrade;
+    [SerializeField] private List<GameObject> _stateVisuals;
     public int _currentMaterials = 0;
     public float LevelDifficultyMultiplier = 1;
     private void Awake()
@@ -19,6 +22,11 @@ public class MainBud : Bud
     protected override void Update()
     {
         base.Update();
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            LevelUp();
+        }
 
         if (MenuManager.Instance.CurrentGameState == GameState.End || level >= _materialsPerUpgrade.Count) return;
         
@@ -91,5 +99,11 @@ public class MainBud : Bud
     private void RefreshBudDisplay()
     {
         
+        
+        foreach (GameObject visual in _stateVisuals)
+        {
+            visual.SetActive(false);
+        }
+        _stateVisuals[level].SetActive(true);
     }
 }
