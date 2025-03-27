@@ -57,7 +57,9 @@ MonoBehaviour:
   spawnRadius: {x: 2, y: 5}
   _flowerSpawnWindow: {x: 3, y: 5}
   _maxFlowers: 10
-  _materialsPerUpgrade: 050000000f000000190000002300000028000000
+  baseTweenDuration: 0.3
+  deathTweenDuration: 1
+  _materialsPerUpgrade: 050000000f00000019000000230000002d000000
   _stateVisuals:
   - {fileID: 3240537337459107190}
   - {fileID: 3495457182962478012}
