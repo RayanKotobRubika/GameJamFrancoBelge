@@ -241,14 +241,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b406249fa9df18408d1ec0f66e72918, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <HealthPoints>k__BackingField: 3
+  <HealthPoints>k__BackingField: 1
   <Damage>k__BackingField: 1
+  <MaterialsAmount>k__BackingField: 5
+  _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07, type: 3}
   DamageEvent: {fileID: 1254069956834124445}
   NavAgent: {fileID: 4705727694992520059}
   CanNavigate: 1
-  <MaterialsAmount>k__BackingField: 5
-  _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07,
-    type: 3}
 --- !u!195 &4705727694992520059
 NavMeshAgent:
   m_ObjectHideFlags: 0

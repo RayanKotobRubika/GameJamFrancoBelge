@@ -12,6 +12,7 @@ namespace _Scripts.Player
         
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private GameObject mainMenu;
+        [SerializeField] private GameObject victoryScreen;
         [SerializeField] private GameObject pauseMenu;
 
         [SerializeField] private Transform CameraMenuAnchor;
@@ -47,9 +48,15 @@ namespace _Scripts.Player
             }
             characters.Clear();
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
-            mainMenu.SetActive(true);
+            victoryScreen.SetActive(true);
         }
 
+        public void QuitVictoryScreen()
+        {
+            victoryScreen.SetActive(false);
+            mainMenu.SetActive(true);
+        }
+        
         public void QuitGame()
         {
             Application.Quit();
