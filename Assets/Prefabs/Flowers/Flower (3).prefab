@@ -95,9 +95,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8430339754493025620}
-  - component: {fileID: 1495330420792531512}
   - component: {fileID: 8379961764866956372}
   - component: {fileID: 1542771201885228519}
+  - component: {fileID: 6075513447791380867}
   m_Layer: 9
   m_Name: Flower (3)
   m_TagString: Untagged
@@ -121,24 +121,6 @@ Transform:
   - {fileID: 4935510321759439761}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1495330420792531512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7707788786669879914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a637a9dd8f60a8041bbd4f2dd1e76968, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <Level>k__BackingField: 2
-  _meshRenderer: {fileID: 950440071110923329}
-  _collider: {fileID: 8379961764866956372}
-  _rigidbody: {fileID: 1542771201885228519}
-  _lifeSpan: 10
-  _scaleTime: 0.25
 --- !u!135 &8379961764866956372
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -187,3 +169,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6075513447791380867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7707788786669879914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c20d2841940f5c24fba64131c2577bd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Level>k__BackingField: 2
+  _meshRenderer: {fileID: 950440071110923329}
+  _collider: {fileID: 8379961764866956372}
+  _rigidbody: {fileID: 1542771201885228519}
+  _lifeSpan: 10
+  damage: 1
+  _scaleTime: 0.25
