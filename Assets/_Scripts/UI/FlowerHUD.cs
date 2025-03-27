@@ -14,8 +14,6 @@ namespace _Scripts.UI
         {
             for (int i = 0; i < flowerQueue.Length; i++)
             {
-                print("i : " + i);
-                print("FlowerCount : " + inventory.Flowers.Count);
                 if(i<inventory.Flowers.Count)
                 {
                     flowerQueue[i].color = flowerColorByLevel[inventory.Flowers[i].Level];

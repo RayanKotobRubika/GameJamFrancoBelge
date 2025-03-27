@@ -534,7 +534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackSocket: {fileID: 9044484684675608326}
-  _throwStrength: 10
+  _throwStrength: 12
   Speed: 10
   maxSpeed: 0
 --- !u!114 &608719643869755427
