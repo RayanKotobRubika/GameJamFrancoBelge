@@ -359,8 +359,8 @@
                 },
                 {
                     "name": "",
-                    "id": "bd42dbe4-3750-4153-a722-486ed10d3f53",
-                    "path": "<Gamepad>/rightTrigger",
+                    "id": "c35adbd5-db60-4112-ab4c-45939c7f221c",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -535,8 +535,19 @@
                 },
                 {
                     "name": "",
-                    "id": "fcc41731-7dde-4840-a417-34853219c8d2",
-                    "path": "<Gamepad>/leftTrigger",
+                    "id": "520ef0cc-7c7e-4b4b-86b9-ac306f8a56d3",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Plant",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "134db3bd-f7d5-4840-aee5-d817cad92b83",
+                    "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -546,11 +557,11 @@
                 },
                 {
                     "name": "",
-                    "id": "520ef0cc-7c7e-4b4b-86b9-ac306f8a56d3",
-                    "path": "<Keyboard>/space",
+                    "id": "988b3cce-cbeb-4412-a54e-8c5be80e6b75",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Gamepad",
                     "action": "Plant",
                     "isComposite": false,
                     "isPartOfComposite": false

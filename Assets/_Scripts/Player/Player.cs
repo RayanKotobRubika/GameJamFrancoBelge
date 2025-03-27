@@ -104,12 +104,12 @@ public class Player : MonoBehaviour, IDamageable
         _activeFlower = _playerInventory.Flowers[0];
         _activeFlower.transform.position = AttackSocket.transform.position;
         _activeFlower.Activate();
-        _playerInventory.Flowers.RemoveAt(0);
     }
 
     private void ShootFlower()
     {
         _activeFlower.Shoot(transform, _throwStrength);
+        _playerInventory.Flowers.RemoveAt(0);
         _activeFlower = null;
     }
 

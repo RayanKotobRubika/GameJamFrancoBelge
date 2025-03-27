@@ -22,6 +22,7 @@ public class WaterPondFlower : Flower
             
             enemy.Slow(_slowDuration, _slowFactor);
             // Could Damage Here
+            enemy.GetDamage(damage);
             
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.flowerImpactBlue,audioList.flowerImpactBlueVolume);

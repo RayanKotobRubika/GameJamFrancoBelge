@@ -102,7 +102,7 @@ MonoBehaviour:
   _lifeSpan: 10
   damage: 1
   _scaleTime: 0.25
-  _aoeRadius: 0
+  _aoeRadius: 5
 --- !u!1 &5915399539664207732
 GameObject:
   m_ObjectHideFlags: 0

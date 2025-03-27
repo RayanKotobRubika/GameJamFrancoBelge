@@ -94,6 +94,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _WindMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -147,12 +151,17 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _WindSpeed: 0.2
+    - _WindWeight: 0.03
+    - _WindXdir: 1
+    - _WindYdir: 0
     - _WorkflowMode: 1
     - _ZWrite: 1
     - _useEmissive: 0
     - _useMainLight: 0
     - _useRimLight: 0
     - _useSmoothRim: 0
+    - _useWind: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}

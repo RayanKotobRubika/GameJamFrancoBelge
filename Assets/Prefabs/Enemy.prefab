@@ -243,7 +243,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <HealthPoints>k__BackingField: 1
   <Damage>k__BackingField: 1
-  <MaterialsAmount>k__BackingField: 20
+  <MaterialsAmount>k__BackingField: 5
   _materialsPrefab: {fileID: 7811261867254734361, guid: 7d818960089b58d488747a44c06e3b07, type: 3}
   DamageEvent: {fileID: 1254069956834124445}
   NavAgent: {fileID: 4705727694992520059}
