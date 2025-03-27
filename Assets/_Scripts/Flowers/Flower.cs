@@ -32,9 +32,13 @@ public class Flower : MonoBehaviour
         if (FlowerState == FlowerState.Pickable)
         {
             bool succeded = _playerInventory.AddFlower(this);
-            
+
             if (succeded && _playerInventory.Flowers.Count > 0)
+            {
+                var audioList = AudioList.Instance;
+                audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
                 Deactivate();
+            }
         }
     }
 
@@ -44,10 +48,8 @@ public class Flower : MonoBehaviour
         
         if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
             
-            _playerInventory = playerInventory;
-            FlowerState = FlowerState.Pickable;
-            var audioList = AudioList.Instance;
-            audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
+        _playerInventory = playerInventory;
+        FlowerState = FlowerState.Pickable;
     }
     
     protected virtual void OnTriggerExit(Collider other)
