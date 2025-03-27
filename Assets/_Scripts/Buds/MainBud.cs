@@ -18,9 +18,18 @@ public class MainBud : Bud
     protected override void Update()
     {
         base.Update();
+
+        if (MenuManager.Instance.CurrentGameState == GameState.End) return;
         
         if (_currentMaterials >= _materialsPerUpgrade[level])
             LevelUp();
+    }
+
+    protected override void Death()
+    {
+        base.Death();
+        
+        MenuManager.Instance.LoseGame();
     }
 
     protected override void SpawnFlower()
@@ -63,7 +72,7 @@ public class MainBud : Bud
     {
         _currentMaterials -= _materialsPerUpgrade[level];
         level++;
-        if (level == _materialsPerUpgrade.Count)
+        if (level >= _materialsPerUpgrade.Count)
             MenuManager.Instance.WinGame();
         RefreshBudDisplay();
     }

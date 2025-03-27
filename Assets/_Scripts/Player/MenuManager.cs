@@ -65,11 +65,13 @@ namespace _Scripts.Player
         public void WinGame()
         {
             CurrentGameState = GameState.End;
+            Debug.Log("Win");
         }
 
         public void LoseGame()
         {
             CurrentGameState = GameState.End;
+            Debug.Log("Lose");
             
         }
 

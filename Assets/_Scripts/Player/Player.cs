@@ -102,6 +102,7 @@ public class Player : MonoBehaviour
         if (_playerInventory.Flowers.Count == 0) return;
         
         _activeFlower = _playerInventory.Flowers[0];
+        _activeFlower.transform.position = AttackSocket.transform.position;
         _activeFlower.Activate();
         _playerInventory.Flowers.RemoveAt(0);
     }

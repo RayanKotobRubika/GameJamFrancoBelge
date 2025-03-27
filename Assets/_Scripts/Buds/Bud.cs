@@ -29,6 +29,8 @@ public class Bud : MonoBehaviour, IDamageable
     {
         if (MenuManager.Instance.CurrentGameState == GameState.Game)
             HandleFlowerSpawn();
+
+        flowers.RemoveAll(flower => flower.FlowerState == FlowerState.Picked);
     }
 
     private void HandleFlowerSpawn()
@@ -60,7 +62,7 @@ public class Bud : MonoBehaviour, IDamageable
         }
     }
 
-    private void Death()
+    protected virtual void Death()
     {
         //Play VFX or something
         BudsManager.BudsManagerInstance.BudDestroyed(gameObject);
