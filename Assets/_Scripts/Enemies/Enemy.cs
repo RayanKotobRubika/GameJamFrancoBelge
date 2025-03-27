@@ -55,11 +55,12 @@ public class Enemy : MonoBehaviour, IDamageable
         }
     }
 
-    private void Death()
+    public void Death()
     {
         //Play VFX or something
         EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
         em.Amount = MaterialsAmount;
+        BudsManager.BudsManagerInstance.EnemyKilled(this);
         Destroy(gameObject);
     }
 
