@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _Scripts.Player;
-
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -52,6 +52,7 @@ public class Player : MonoBehaviour, IDamageable
     private static readonly int Throw = Animator.StringToHash("Throw");
     private static readonly int Pickup1 = Animator.StringToHash("Pickup");
 
+    public float tweenDuration = 0.5f;
     void Start()
     {
         MainCamera = Camera.main;
@@ -59,6 +60,10 @@ public class Player : MonoBehaviour, IDamageable
         MenuManager.Instance.characters.Add(gameObject);
 
         Hat.GetMaterials(HatMaterials);
+        
+        var targetScale = transform.localScale;
+        transform.localScale = Vector3.zero;
+        transform.DOScale(targetScale, tweenDuration);
     }
 
     void Update()
