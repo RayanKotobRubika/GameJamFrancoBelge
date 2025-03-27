@@ -34,14 +34,34 @@ namespace _Scripts.Audio
         [SerializeField] [Range(0, 1)] private float mainVolume;
 
         [Header("UI")]
-        public AudioClip uiClick;
-        [Range(0, 1)] public float uiClickVolume;
+        public AudioClip menuClick;
+        [Range(0, 1)] public float menuClickVolume;
 
         [Header("Player")]
-        public AudioClip flowerThrow;
-        [Range(0, 1)] public float flowerThrowVolume;
-        public AudioClip plantingBud;
-        [Range(0, 1)] public float plantingBudVolume;
+        public AudioClip flowerPickUp;
+        [Range(0, 1)] public float flowerPickUpVolume;
+        public AudioClip flowerPlanting;
+        [Range(0, 1)] public float flowerPlantingVolume;
+        public AudioClip flowerShooting;
+        [Range(0, 1)] public float flowerShootingVolume;
+        public AudioClip flowerImpactCoop;
+        [Range(0, 1)] public float flowerImpactCoopVolume;
+        public AudioClip flowerImpactWhite;
+        [Range(0, 1)] public float flowerImpactWhiteVolume;
+        public AudioClip flowerImpactRed;
+        [Range(0, 1)] public float flowerImpactRedVolume;
+        public AudioClip flowerImpactBlue;
+        [Range(0, 1)] public float flowerImpactBlueVolume;
+        public AudioClip flowerImpactYellow;
+        [Range(0, 1)] public float flowerImpactYellowVolume;
+        
+        [Header("Other")]
+        public AudioClip enemyMaterialPickUp;
+        [Range(0, 1)] public float enemyMaterialPickUpVolume;
+        public AudioClip treePickUpMaterial;
+        [Range(0, 1)] public float treePickUpMaterialVolume;
+        public AudioClip treeLevelUp;
+        [Range(0, 1)] public float treeLevelUpVolume;
         
         #endregion
         

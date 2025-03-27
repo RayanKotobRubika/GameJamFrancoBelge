@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Scripts.Audio;
 using _Scripts.Player;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -65,7 +66,12 @@ public class MainBud : Bud
 
     public void AddMaterials(int amount)
     {
+        if (amount == 0) return;
+        
         _currentMaterials += amount;
+
+        var audioList = AudioList.Instance;
+        audioList.PlayOneShot(audioList.treePickUpMaterial,audioList.treePickUpMaterialVolume);
     }
 
     private void LevelUp()
@@ -75,6 +81,9 @@ public class MainBud : Bud
         if (level >= _materialsPerUpgrade.Count)
             MenuManager.Instance.WinGame();
         RefreshBudDisplay();
+        
+        var audioList = AudioList.Instance;
+        audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
     }
 
     private void RefreshBudDisplay()

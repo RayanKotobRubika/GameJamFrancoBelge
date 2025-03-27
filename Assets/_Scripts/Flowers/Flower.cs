@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using _Scripts.Audio;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -43,8 +44,10 @@ public class Flower : MonoBehaviour
         
         if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
             
-        _playerInventory = playerInventory;
-        FlowerState = FlowerState.Pickable;
+            _playerInventory = playerInventory;
+            FlowerState = FlowerState.Pickable;
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.flowerPickUp,audioList.flowerPickUpVolume);
     }
     
     protected virtual void OnTriggerExit(Collider other)
@@ -73,18 +76,15 @@ public class Flower : MonoBehaviour
         FlowerState = FlowerState.Throwed;
         Destroy(gameObject, _lifeSpan);
         _rigidbody.AddForce(t.forward * throwStrength, ForceMode.Impulse);
+        var audioList = AudioList.Instance;
+        audioList.PlayOneShot(audioList.flowerShooting,audioList.flowerShootingVolume);
     }
 
     public void Plant()
     {
-        StartCoroutine(PlantCoroutine());
-    }
-
-    protected virtual IEnumerator PlantCoroutine()
-    {
-        yield return new WaitForSeconds(Level * 1.5f);
-        
         Instantiate(BudsManager.Instance.SubBudsPerLevel[Level], _playerInventory.transform.position, Quaternion.identity);
         Destroy(gameObject);
+        var audioList = AudioList.Instance;
+        audioList.PlayOneShot(audioList.flowerPlanting,audioList.flowerPlantingVolume);
     }
 }
