@@ -19,14 +19,14 @@ public class Flower : MonoBehaviour
     [SerializeField] private SphereCollider _collider;
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private float _lifeSpan;
-    [SerializeField] private int _damage;
+    [SerializeField] protected int damage;
     private PlayerInventory _playerInventory;
     public FlowerState FlowerState { get; private set; } = FlowerState.None;
 
     [Header("Animations")]
     [SerializeField] private float _scaleTime = 0.25f;
 
-    private void Update()
+    protected virtual void Update()
     {
         if (FlowerState == FlowerState.Pickable)
         {
@@ -37,30 +37,17 @@ public class Flower : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected virtual void OnTriggerEnter(Collider other)
     {
-        if (FlowerState == FlowerState.None)
-        {
-            if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
+        if (FlowerState != FlowerState.None) return;
+        
+        if (!other.TryGetComponent(out PlayerInventory playerInventory)) return;
             
-            _playerInventory = playerInventory;
-            FlowerState = FlowerState.Pickable;
-        }
-
-        if (FlowerState == FlowerState.Throwed)
-        {
-            
-            if (other.TryGetComponent(out Enemy enemy))
-            {
-                enemy.GetDamage(_damage);
-            }
-            
-            Destroy(gameObject);
-            
-        }
+        _playerInventory = playerInventory;
+        FlowerState = FlowerState.Pickable;
     }
     
-    private void OnTriggerExit(Collider other)
+    protected virtual void OnTriggerExit(Collider other)
     {
         if (FlowerState != FlowerState.Pickable) return;
         
@@ -75,7 +62,7 @@ public class Flower : MonoBehaviour
         _meshRenderer.enabled = true;
     }
 
-    private void Deactivate()
+    protected virtual void Deactivate()
     {
         FlowerState = FlowerState.Picked;
         _meshRenderer.enabled = false;
@@ -93,7 +80,7 @@ public class Flower : MonoBehaviour
         StartCoroutine(PlantCoroutine());
     }
 
-    private IEnumerator PlantCoroutine()
+    protected virtual IEnumerator PlantCoroutine()
     {
         yield return new WaitForSeconds(Level * 1.5f);
         
