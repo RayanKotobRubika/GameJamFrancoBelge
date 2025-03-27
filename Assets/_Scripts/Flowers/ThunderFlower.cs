@@ -27,7 +27,8 @@ public class ThunderFlower : Flower
             audioList.PlayOneShot(audioList.flowerImpactYellow,audioList.flowerImpactYellowVolume);
         }
 
-        Destroy(Instantiate(thunderEffect, transform.position, Quaternion.identity),5f);
+        //Destroy(Instantiate(thunderEffect, transform.position, Quaternion.identity),5f);
+        Instantiate(thunderEffect, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }

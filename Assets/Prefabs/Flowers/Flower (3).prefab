@@ -54,7 +54,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 1
   m_Center: {x: 0, y: 0.25, z: 0}
 --- !u!54 &1542771201885228519
 Rigidbody:
@@ -102,9 +102,9 @@ MonoBehaviour:
   _lifeSpan: 10
   damage: 1
   _scaleTime: 0.25
-  _aoeRadius: 0
-  _slowDuration: 0
-  _slowFactor: 0
+  _aoeRadius: 3
+  _slowDuration: 5
+  _slowFactor: 0.3
   puddleEffect: {fileID: 5782462561968669963, guid: 8e5c9f332fadb02468f3dfc363abe14e, type: 3}
 --- !u!1001 &6127181271642215760
 PrefabInstance:
