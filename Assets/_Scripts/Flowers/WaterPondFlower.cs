@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class WaterPondFlower : Flower
 {
+    [SerializeField] private float _aoeRadius;
+    [SerializeField] private float _slowDuration;
+    [SerializeField] private float _slowFactor;
+    
     protected override void OnTriggerEnter(Collider other)
     {
         base.OnTriggerEnter(other);
         
         if (FlowerState != FlowerState.Throwed) return;
         
-        if (other.TryGetComponent(out Enemy enemy))
+        // Instantiate Puddle
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _aoeRadius);
+            
+        foreach (Collider hitCollider in hitColliders)
         {
-            enemy.GetDamage(damage);
+            if (!hitCollider.TryGetComponent(out Enemy enemy)) continue;
+            
+            enemy.Slow(_slowDuration, _slowFactor);
+            // Could Damage Here
         }
             
         Destroy(gameObject);

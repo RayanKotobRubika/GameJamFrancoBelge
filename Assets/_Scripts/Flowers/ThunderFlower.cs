@@ -2,15 +2,23 @@ using UnityEngine;
 
 public class ThunderFlower : Flower
 {
+    [SerializeField] private float _aoeRadius;
+    [SerializeField] private float _stunDuration;
+
     protected override void OnTriggerEnter(Collider other)
     {
         base.OnTriggerEnter(other);
         
         if (FlowerState != FlowerState.Throwed) return;
         
-        if (other.TryGetComponent(out Enemy enemy))
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, _aoeRadius);
+            
+        foreach (Collider hitCollider in hitColliders)
         {
-            enemy.GetDamage(damage);
+            if (!hitCollider.TryGetComponent(out Enemy enemy)) continue;
+            
+            enemy.Stun(_stunDuration);
+            // Could Damage Here
         }
             
         Destroy(gameObject);

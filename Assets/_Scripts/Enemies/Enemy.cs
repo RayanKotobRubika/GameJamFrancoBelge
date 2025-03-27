@@ -17,6 +17,9 @@ public class Enemy : MonoBehaviour, IDamageable
     private GameObject Target;
 
     private float _speed;
+    private float _slowTimer;
+    private float _slowFactor;
+    private float _stunTimer;
 
     void Start()
     {
@@ -27,7 +30,36 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        NavAgent.speed = MenuManager.Instance.CurrentGameState == GameState.End ? 0 : _speed;
+        if (MenuManager.Instance.CurrentGameState == GameState.End)
+        {
+            NavAgent.speed = 0;
+            return;
+        }
+        else
+        {
+            NavAgent.speed = _speed;
+        }
+        
+        if (_stunTimer > 0)
+        {
+            _stunTimer -= Time.deltaTime;
+            NavAgent.speed = 0;
+            return;
+        }
+        else
+        {
+            NavAgent.speed = _speed;
+        }
+
+        if (_slowTimer > 0)
+        {
+            _slowTimer -= Time.deltaTime;
+            NavAgent.speed = _speed * _slowFactor;
+        }
+        else
+        {
+            NavAgent.speed = _speed;
+        }
     }
 
     private IEnumerator ManagerLinking()
@@ -76,5 +108,18 @@ public class Enemy : MonoBehaviour, IDamageable
             collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
             gameObject.GetComponent<IDamageable>().Death();
         }
+    }
+
+    public void Slow(float duration, float slowFactor)
+    {
+        _slowFactor = slowFactor;
+        _slowTimer = duration;
+        // Play VFX ?
+    }
+
+    public void Stun(float duration)
+    {
+        _stunTimer = duration;
+        // Play VFX
     }
 }

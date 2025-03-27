@@ -22,6 +22,4 @@ public class ExplosiveFlower : Flower
             
         Destroy(gameObject);
     }
-    
-    
 }
