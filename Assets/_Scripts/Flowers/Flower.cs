@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using _Scripts.Audio;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -26,6 +27,14 @@ public class Flower : MonoBehaviour
 
     //[Header("Animations")]
     //[SerializeField] private float _scaleTime = 0.25f;
+
+    public float baseTweenDuration = 0.3f;
+    private void Start()
+    {
+        var targetScale = transform.localScale;
+        transform.localScale = Vector3.zero;
+        transform.DOScale(targetScale, baseTweenDuration);
+    }
 
     protected virtual void Update()
     {
