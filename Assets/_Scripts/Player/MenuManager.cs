@@ -4,6 +4,7 @@ using _Scripts.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace _Scripts.Player
 {
@@ -14,27 +15,31 @@ namespace _Scripts.Player
         Paused,
         End
     }
-    
-    
+
+
     public class MenuManager : MonoBehaviour
     {
         public static MenuManager Instance;
         
         public GameState CurrentGameState { get; private set; } = GameState.Menu;
+        public string GameLevelName;
 
         public List<GameObject> characters;
         
         [SerializeField] private PlayerInputManager inputManager;
         [SerializeField] private GameObject mainMenu;
         [SerializeField] private GameObject victoryScreen;
+        [SerializeField] private GameObject looseScreen;
         [SerializeField] private GameObject pauseMenu;
 
-        [SerializeField] private Transform CameraMenuAnchor;
-        [SerializeField] private Transform CameraGameAnchor;
+        //[SerializeField] private Transform CameraMenuAnchor;
+        //[SerializeField] private Transform CameraGameAnchor;
 
         [SerializeField] private Button StartButton;
         [SerializeField] private Button PauseButton;
         [SerializeField] private Button VictoryButton;
+        [SerializeField] private Button LooseButton;
+
 
         private bool _gameStarted;
 
@@ -45,8 +50,9 @@ namespace _Scripts.Player
             {
                 Instance = this;
             }
-            CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
+            //CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
             StartButton.Select();
+            DontDestroyOnLoad(this.gameObject);
         }
 
         private void Update()
@@ -60,8 +66,9 @@ namespace _Scripts.Player
             CurrentGameState = GameState.Game;
             inputManager.EnableJoining();
             mainMenu.SetActive(false);
-            CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
-            
+            //CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
+            SceneManager.LoadScene(GameLevelName, LoadSceneMode.Single);
+
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
         }
@@ -69,18 +76,20 @@ namespace _Scripts.Player
         public void WinGame()
         {
             CurrentGameState = GameState.End;
-            
+
             // WIN VISUAL IN GAME
-            
+            victoryScreen.SetActive(true);
+            VictoryButton.Select();
             Debug.Log("Win");
         }
 
         public void LoseGame()
         {
             CurrentGameState = GameState.End;
-            
+
             // LOSE VISUAL IN GAME
-            
+            looseScreen.SetActive(true);
+            LooseButton.Select();
             Debug.Log("Lose");
             
         }
@@ -94,21 +103,25 @@ namespace _Scripts.Player
                 Destroy(character);
             }
             characters.Clear();
-            CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
+            //CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
             victoryScreen.SetActive(true);
             VictoryButton.Select();
             
             // CLEAR THINGS
         }
 
-        public void QuitVictoryScreen()
+        public void QuitEndScreen()
         {
             victoryScreen.SetActive(false);
+            looseScreen.SetActive(false);
+
             mainMenu.SetActive(true);
             CurrentGameState = GameState.Menu;
             StartButton.Select();
             
             PlayUISound();
+
+            SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
         }
         
         public void QuitGame()
