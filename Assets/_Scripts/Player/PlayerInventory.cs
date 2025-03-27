@@ -33,6 +33,11 @@ public class PlayerInventory : MonoBehaviour
     {
         CurrentMaterials = 0;
     }
+    
+    public void RemoveMaterial()
+    {
+        CurrentMaterials--;
+    }
 
     public void EmptyFlowers()
     {

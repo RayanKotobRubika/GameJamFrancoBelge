@@ -140,6 +140,11 @@ MonoBehaviour:
   _maxFlowers: 10
   _materialsPerUpgrade: 14000000190000001e0000002300000028000000
   _currentMaterials: 0
+  LevelDifficultyMultiplier: 1
+  materialPrefabNoLogic: {fileID: 3426707808923034233, guid: 3ca5d360bf6c4a74a9cc0fd514615c87, type: 3}
+  closeCharacters: []
+  timeBetweenPickUp: 0.15
+  tweenDuration: 0.3
 --- !u!136 &8912475233514455187
 CapsuleCollider:
   m_ObjectHideFlags: 0
