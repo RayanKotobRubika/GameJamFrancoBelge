@@ -1,12 +1,25 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace _Scripts.Player
 {
+    public enum GameState
+    {
+        Menu,
+        Game,
+        Paused,
+        End
+    }
+    
+    
     public class MenuManager : MonoBehaviour
     {
         public static MenuManager Instance;
+        
+        public GameState CurrentGameState { get; private set; } = GameState.Menu;
 
         public List<GameObject> characters;
         
@@ -18,6 +31,10 @@ namespace _Scripts.Player
         [SerializeField] private Transform CameraMenuAnchor;
         [SerializeField] private Transform CameraGameAnchor;
 
+        [SerializeField] private Button StartButton;
+        [SerializeField] private Button PauseButton;
+        [SerializeField] private Button VictoryButton;
+
         private bool _gameStarted;
 
         private void Awake()
@@ -28,14 +45,32 @@ namespace _Scripts.Player
                 Instance = this;
             }
             CameraLogic.CameraManager.SetCamera(CameraMenuAnchor);
+            StartButton.Select();
+        }
+
+        private void Update()
+        {
+            Time.timeScale = CurrentGameState == GameState.Menu ? 0 : 1;
         }
 
         public void StartGame()
         {
             _gameStarted = true;
+            CurrentGameState = GameState.Game;
             inputManager.EnableJoining();
             mainMenu.SetActive(false);
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
+        }
+
+        public void WinGame()
+        {
+            CurrentGameState = GameState.End;
+        }
+
+        public void LoseGame()
+        {
+            CurrentGameState = GameState.End;
+            
         }
 
         public void EndGame()
@@ -49,12 +84,15 @@ namespace _Scripts.Player
             characters.Clear();
             CameraLogic.CameraManager.CameraTransition(CameraGameAnchor);
             victoryScreen.SetActive(true);
+            VictoryButton.Select();
         }
 
         public void QuitVictoryScreen()
         {
             victoryScreen.SetActive(false);
             mainMenu.SetActive(true);
+            CurrentGameState = GameState.Menu;
+            StartButton.Select();
         }
         
         public void QuitGame()
@@ -67,7 +105,9 @@ namespace _Scripts.Player
             if (!_gameStarted) return;
             
             pauseMenu.SetActive(!pauseMenu.activeSelf);
+            CurrentGameState = pauseMenu.activeSelf ? GameState.Paused : GameState.Game;
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
+            PauseButton.Select();
         }
 
         public void QuitToMenu()

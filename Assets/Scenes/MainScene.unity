@@ -186,6 +186,14 @@ PrefabInstance:
       propertyPath: _flowerSpawnWindow.y
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9084955597742577579, guid: db83966bf8b6d88479fb9f01295c3520, type: 3}
+      propertyPath: _materialsPerUpgrade.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9084955597742577579, guid: db83966bf8b6d88479fb9f01295c3520, type: 3}
+      propertyPath: '_materialsPerUpgrade.Array.data[3]'
+      value: 35
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

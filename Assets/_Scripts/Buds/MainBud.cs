@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Scripts.Player;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -62,6 +63,8 @@ public class MainBud : Bud
     {
         _currentMaterials -= _materialsPerUpgrade[level];
         level++;
+        if (level == _materialsPerUpgrade.Count)
+            MenuManager.Instance.WinGame();
         RefreshBudDisplay();
     }
 
