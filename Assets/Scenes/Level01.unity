@@ -2572,22 +2572,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -3.54
       objectReference: {fileID: 0}
-    - target: {fileID: 5681769407334396046, guid: 755763385fb0ae3458b3550bbbf8b65e, type: 3}
-      propertyPath: 'Flowers.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8935798615129374599, guid: 10f0e3841a34e7247a85bf92d10aee48, type: 3}
-    - target: {fileID: 5681769407334396046, guid: 755763385fb0ae3458b3550bbbf8b65e, type: 3}
-      propertyPath: 'Flowers.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8067606156240335462, guid: 28d85bba7f647d04197e4cdb67f58488, type: 3}
-    - target: {fileID: 5681769407334396046, guid: 755763385fb0ae3458b3550bbbf8b65e, type: 3}
-      propertyPath: 'Flowers.Array.data[2]'
-      value: 
-      objectReference: {fileID: 4923923747170574130, guid: a723462629900cb4197fe0e772365b12, type: 3}
-    - target: {fileID: 5681769407334396046, guid: 755763385fb0ae3458b3550bbbf8b65e, type: 3}
-      propertyPath: 'Flowers.Array.data[3]'
-      value: 
-      objectReference: {fileID: 6075513447791380867, guid: 1d6bf68090f49dc4eaac53d654a9dc0a, type: 3}
     - target: {fileID: 5972174113235551360, guid: 755763385fb0ae3458b3550bbbf8b65e, type: 3}
       propertyPath: m_IsActive
       value: 0

@@ -24,8 +24,8 @@ public class Flower : MonoBehaviour
     private PlayerInventory _playerInventory;
     public FlowerState FlowerState { get; private set; } = FlowerState.None;
 
-    [Header("Animations")]
-    [SerializeField] private float _scaleTime = 0.25f;
+    //[Header("Animations")]
+    //[SerializeField] private float _scaleTime = 0.25f;
 
     protected virtual void Update()
     {

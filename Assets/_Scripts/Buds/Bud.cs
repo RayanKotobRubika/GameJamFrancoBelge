@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using _Scripts.Player;
+using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -19,10 +21,16 @@ public class Bud : MonoBehaviour, IDamageable
     private float _spawnTimer;
     [SerializeField] private int _maxFlowers = 10;
 
+    public float baseTweenDuration = 0.3f;
+    public float deathTweenDuration = 1f;
     private void Start()
     {
         ResetTimer();
         BudsManager.BudsManagerInstance.NewBud(gameObject);
+
+        var targetScale = transform.localScale;
+        transform.localScale = Vector3.zero;
+        transform.DOScale(targetScale, baseTweenDuration);
     }
 
     protected virtual void Update()
@@ -55,6 +63,8 @@ public class Bud : MonoBehaviour, IDamageable
     
     public void GetDamage(int damage)
     {
+        if (_dead) return;
+        
         HealthPoints -= damage;
         if (HealthPoints <= 0)
         {
@@ -62,11 +72,19 @@ public class Bud : MonoBehaviour, IDamageable
         }
     }
 
+    private bool _dead;
     protected virtual void Death()
     {
+        _dead = true;
         //Play VFX or something
         BudsManager.BudsManagerInstance.BudDestroyed(gameObject);
-        Destroy(gameObject);
+        StartCoroutine(DeathAnim());
+    }
+
+    private IEnumerator DeathAnim()
+    {
+        yield return new WaitForSeconds(1);
+        transform.DOScale(Vector3.zero, deathTweenDuration).OnComplete(() => Destroy(gameObject));
     }
     
     protected Vector3 RandomPointInAnnulus(Vector3 origin, float minRadius, float maxRadius) {
