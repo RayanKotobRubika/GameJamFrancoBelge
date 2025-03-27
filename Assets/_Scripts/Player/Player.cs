@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using _Scripts.Player;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 using Vector2 = UnityEngine.Vector2;
 
 public class Player : MonoBehaviour, IDamageable
@@ -15,9 +18,25 @@ public class Player : MonoBehaviour, IDamageable
     private Flower _activeFlower;
     private PlayerInventory _playerInventory;
 
+    [Header(("HeadBobbing"))] 
+    [Range(0,1)] public float Xintensity;
+    [Range(0,1)] public float Yintensity;
+    [Range(0,45)] public float XRotIntensity;
+    [Range(0,45)] public float YRotIntensity;
+    public float BobSpeed;
+    //public GameObject Hat;
+    private float BobTimer;
+    public SkinnedMeshRenderer Hat;
+    private List<Material> HatMaterials = new List<Material>();
+
+
     private void Awake()
     {
         _playerInventory = GetComponent<PlayerInventory>();
+
+        //Hat.GetMaterials(HatMaterials);
+        //print(HatMaterials);
+        //print("HatMaterials");
     }
 
     
@@ -31,6 +50,10 @@ public class Player : MonoBehaviour, IDamageable
         MainCamera = Camera.main;
         Rigidbody = GetComponent<Rigidbody>();
         MenuManager.Instance.characters.Add(gameObject);
+
+        Hat.GetMaterials(HatMaterials);
+        //print(HatMaterials);
+        print("HatMaterials");
     }
 
     void Update()
@@ -39,7 +62,21 @@ public class Player : MonoBehaviour, IDamageable
             HoldFlower();
         else
             _activeFlower.transform.position = AttackSocket.transform.position;
-        
+
+        BobTimer += Time.deltaTime * (MathF.Abs(PlayerMovementInput.x) + MathF.Abs(PlayerMovementInput.z)) * BobSpeed;
+        //BobTimer += Time.deltaTime * BobSpeed;
+        //Hat.transform.position = new Vector3(Mathf.Cos(BobTimer) * Xintensity, Mathf.Sin(BobTimer) * Yintensity, 0);
+        //Hat.transform.rotation = Quaternion.Euler(Mathf.Cos(BobTimer) * Xintensity, Mathf.Sin(BobTimer) * Yintensity, 0);
+
+        foreach (var material in HatMaterials)
+        {
+            material.SetVector("_Position", new Vector3(Mathf.Cos(BobTimer) * Xintensity, Mathf.Sin(BobTimer) * Yintensity + Yintensity, 0));
+            material.SetFloat("_XRotation", Mathf.Cos(BobTimer) * XRotIntensity);
+            material.SetFloat("_YRotation", Mathf.Sin(BobTimer) * YRotIntensity);
+        }
+
+        //Hat.SetVector("_Position", new Vector3(Mathf.Cos(BobTimer) * Xintensity, Mathf.Sin(BobTimer) * Yintensity, 0));
+
     }
     
     public void Attack(InputAction.CallbackContext ctx)
