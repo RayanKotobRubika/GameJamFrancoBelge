@@ -1,10 +1,10 @@
-using System.Collections;
 using _Scripts.Audio;
 using UnityEngine;
 
 public class ExplosiveFlower : Flower
 {
     [SerializeField] private float _aoeRadius;
+    [SerializeField] private GameObject explosionEffect;
 
     protected override void OnTriggerEnter(Collider other)
     {
@@ -23,7 +23,8 @@ public class ExplosiveFlower : Flower
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.flowerImpactRed,audioList.flowerImpactRedVolume);
         }
-            
+
+        Instantiate(explosionEffect, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }

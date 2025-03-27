@@ -6,6 +6,7 @@ public class WaterPondFlower : Flower
     [SerializeField] private float _aoeRadius;
     [SerializeField] private float _slowDuration;
     [SerializeField] private float _slowFactor;
+    [SerializeField] private GameObject puddleEffect;
     
     protected override void OnTriggerEnter(Collider other)
     {
@@ -27,7 +28,8 @@ public class WaterPondFlower : Flower
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.flowerImpactBlue,audioList.flowerImpactBlueVolume);
         }
-            
+        
+        Instantiate(puddleEffect, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
     

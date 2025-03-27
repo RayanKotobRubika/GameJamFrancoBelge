@@ -104,6 +104,7 @@ MonoBehaviour:
   _scaleTime: 0.25
   _aoeRadius: 0
   _stunDuration: 0
+  thunderEffect: {fileID: 1848883773007377010, guid: d98350df31e61c548901b8eddabfbd4b, type: 3}
 --- !u!1001 &6891727014545410171
 PrefabInstance:
   m_ObjectHideFlags: 0

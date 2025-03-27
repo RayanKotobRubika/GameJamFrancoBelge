@@ -103,6 +103,7 @@ MonoBehaviour:
   damage: 2
   _scaleTime: 0.25
   _aoeRadius: 5
+  explosionEffect: {fileID: 4021061747857912622, guid: 8c07f323ad8751a4d96a7522eb53995e, type: 3}
 --- !u!1001 &401682836374223369
 PrefabInstance:
   m_ObjectHideFlags: 0

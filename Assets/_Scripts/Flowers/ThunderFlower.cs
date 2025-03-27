@@ -5,6 +5,7 @@ public class ThunderFlower : Flower
 {
     [SerializeField] private float _aoeRadius;
     [SerializeField] private float _stunDuration;
+    [SerializeField] private GameObject thunderEffect;
 
     protected override void OnTriggerEnter(Collider other)
     {
@@ -25,7 +26,8 @@ public class ThunderFlower : Flower
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.flowerImpactYellow,audioList.flowerImpactYellowVolume);
         }
-            
+
+        Destroy(Instantiate(thunderEffect, transform.position, Quaternion.identity),5f);
         Destroy(gameObject);
     }
 }
