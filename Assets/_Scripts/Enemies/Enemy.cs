@@ -104,20 +104,18 @@ public class Enemy : MonoBehaviour, IDamageable
         if (collision.gameObject.GetComponent<IDamageable>() != null && collision.gameObject.tag != "Enemy")
         {
             Anim.Play("swordslash");
-            if (collision.gameObject.tag == "Player")
-            {
-                collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
-                return;
-            }
+            
             collision.gameObject.GetComponent<IDamageable>().GetDamage(Damage);
+            if (collision.gameObject.tag == "Player") return;
+            
             StartCoroutine(KYS());
         }
     }
 
     IEnumerator KYS()
     {
-        EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
-        em.Amount = MaterialsAmount;
+        //EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
+        //em.Amount = MaterialsAmount;
         BudsManager.BudsManagerInstance.EnemyKilled(this);
         NavAgent.isStopped = true;
         yield return new WaitForSeconds(1.3f);
