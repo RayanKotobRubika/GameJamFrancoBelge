@@ -50,9 +50,9 @@ public class Flower : MonoBehaviour
         if (FlowerState == FlowerState.Throwed)
         {
             
-            if (other.TryGetComponent(out IDamageable damageable))
+            if (other.TryGetComponent(out Enemy enemy))
             {
-                damageable.GetDamage(_damage);
+                enemy.GetDamage(_damage);
             }
             
             Destroy(gameObject);

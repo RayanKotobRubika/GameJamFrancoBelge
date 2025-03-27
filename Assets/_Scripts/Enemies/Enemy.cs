@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using _Scripts.Player;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,12 +14,20 @@ public class Enemy : MonoBehaviour, IDamageable
     public EnemyDamage DamageEvent;
     public NavMeshAgent NavAgent;
     public bool CanNavigate;
-    private GameObject Target; 
+    private GameObject Target;
+
+    private float _speed;
 
     void Start()
     {
         DamageEvent.onTriggerEnter.AddListener(DamageTrigger);
         StartCoroutine(ManagerLinking());
+        _speed = NavAgent.speed;
+    }
+
+    private void Update()
+    {
+        NavAgent.speed = MenuManager.Instance.CurrentGameState == GameState.End ? 0 : _speed;
     }
 
     private IEnumerator ManagerLinking()
@@ -35,8 +45,17 @@ public class Enemy : MonoBehaviour, IDamageable
             NavAgent.destination = Target.transform.position;
         }
     }
+    
+    public void GetDamage(int damage)
+    {
+        HealthPoints -= damage;
+        if (HealthPoints <= 0)
+        {
+            Death();
+        }
+    }
 
-    void IDamageable.Death()
+    private void Death()
     {
         //Play VFX or something
         EnemyMaterials em = Instantiate(_materialsPrefab, transform.position, Quaternion.identity);
