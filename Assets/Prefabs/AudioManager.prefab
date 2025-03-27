@@ -192,7 +192,7 @@ MonoBehaviour:
   flowerShootingVolume: 1
   flowerImpactCoop: {fileID: 8300000, guid: 970c3ede1e9c86a4d8a4fb5fb5d459a3, type: 3}
   flowerImpactCoopVolume: 1
-  flowerImpactWhite: {fileID: 8300000, guid: f635f6f95f5275843920067b6884cf65, type: 3}
+  flowerImpactWhite: {fileID: 8300000, guid: 1d300c2b8ac166142962d9102f4890b5, type: 3}
   flowerImpactWhiteVolume: 1
   flowerImpactRed: {fileID: 8300000, guid: 2e9d2b2984be81f42b84fb044f466a00, type: 3}
   flowerImpactRedVolume: 1
