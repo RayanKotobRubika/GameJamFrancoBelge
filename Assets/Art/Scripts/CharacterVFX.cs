@@ -8,6 +8,6 @@ public class CharacterVFX : MonoBehaviour
     public void SpawnVFX()
     {
         // Spawn the VFX at the character's position, with no rotation
-        Instantiate(VfxPrefab, transform.position, Quaternion.identity);
+        Destroy(Instantiate(VfxPrefab, transform.position, Quaternion.identity),0.6f);
     }
 }
