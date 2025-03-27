@@ -98,6 +98,12 @@ namespace _Scripts.Audio
             FadeIn(SourceType.Music);
         }
 
+        public void PauseMusic(bool unpause = false)
+        {
+            if(unpause) _currentMusicSource.UnPause();
+            else _currentMusicSource.Pause();
+        }
+
         public void StopMusic()
         {
             FadeOut(SourceType.Music);

@@ -73,6 +73,7 @@ namespace _Scripts.Player
 
             var audioList = AudioList.Instance;
             audioList.PlayOneShot(audioList.treeLevelUp,audioList.treeLevelUpVolume);
+            audioList.StartMusic(AudioList.Music.Main,true);
         }
 
         public void Credit()
@@ -112,6 +113,7 @@ namespace _Scripts.Player
 
         public void EndGame()
         {
+            AudioList.Instance.StopMusic();
             _gameStarted = false;
             inputManager.DisableJoining();
             foreach (var character in characters)
@@ -151,6 +153,7 @@ namespace _Scripts.Player
             if (!_gameStarted) return;
             
             pauseMenu.SetActive(!pauseMenu.activeSelf);
+            AudioList.Instance.PauseMusic(pauseMenu.activeSelf);
             CurrentGameState = pauseMenu.activeSelf ? GameState.Paused : GameState.Game;
             Time.timeScale = pauseMenu.activeSelf ? 0 : 1;
             PauseButton.Select();

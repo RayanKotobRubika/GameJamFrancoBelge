@@ -180,7 +180,7 @@ MonoBehaviour:
   musicAudioSource0: {fileID: 7369084508874616788}
   musicAudioSource1: {fileID: 3222864229920008527}
   fadeMusicDuration: 2
-  mainTheme: {fileID: 0}
+  mainTheme: {fileID: 8300000, guid: ba3df50c096fa6346ba153c2fdfe2551, type: 3}
   mainVolume: 1
   menuClick: {fileID: 8300000, guid: 8f9b18feb55b5b84fb93382734275be3, type: 3}
   menuClickVolume: 1
