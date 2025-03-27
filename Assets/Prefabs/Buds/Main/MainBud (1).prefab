@@ -133,12 +133,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3022945fe36c07349b16b068a9a08b79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <HealthPoints>k__BackingField: 1
+  <HealthPoints>k__BackingField: 5
   level: 0
   spawnRadius: {x: 2, y: 5}
   _flowerSpawnWindow: {x: 3, y: 5}
   _maxFlowers: 10
-  _materialsPerUpgrade: 050000000f000000190000002300000032000000
+  _materialsPerUpgrade: 050000000f000000190000002300000028000000
   _currentMaterials: 0
   LevelDifficultyMultiplier: 1
   materialPrefabNoLogic: {fileID: 3426707808923034233, guid: 3ca5d360bf6c4a74a9cc0fd514615c87, type: 3}
