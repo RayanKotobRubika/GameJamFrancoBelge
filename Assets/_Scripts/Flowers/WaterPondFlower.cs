@@ -1,3 +1,4 @@
+using _Scripts.Audio;
 using UnityEngine;
 
 public class WaterPondFlower : Flower
@@ -21,6 +22,9 @@ public class WaterPondFlower : Flower
             
             enemy.Slow(_slowDuration, _slowFactor);
             // Could Damage Here
+            
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.flowerImpactBlue,audioList.flowerImpactBlueVolume);
         }
             
         Destroy(gameObject);

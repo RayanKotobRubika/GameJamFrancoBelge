@@ -1,3 +1,4 @@
+using _Scripts.Audio;
 using UnityEngine;
 
 public class ThunderFlower : Flower
@@ -19,6 +20,9 @@ public class ThunderFlower : Flower
             
             enemy.Stun(_stunDuration);
             // Could Damage Here
+            
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.flowerImpactYellow,audioList.flowerImpactYellowVolume);
         }
             
         Destroy(gameObject);

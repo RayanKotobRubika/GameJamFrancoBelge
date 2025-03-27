@@ -1,4 +1,5 @@
 using System.Collections;
+using _Scripts.Audio;
 using UnityEngine;
 
 public class ExplosiveFlower : Flower
@@ -18,6 +19,9 @@ public class ExplosiveFlower : Flower
             if (!hitCollider.TryGetComponent(out Enemy enemy)) continue;
             
             enemy.GetDamage(damage);
+            
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.flowerImpactRed,audioList.flowerImpactRedVolume);
         }
             
         Destroy(gameObject);

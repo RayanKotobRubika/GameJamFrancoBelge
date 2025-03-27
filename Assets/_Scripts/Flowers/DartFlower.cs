@@ -1,3 +1,4 @@
+using _Scripts.Audio;
 using UnityEngine;
 
 public class DartFlower : Flower
@@ -11,6 +12,9 @@ public class DartFlower : Flower
         if (other.TryGetComponent(out Enemy enemy))
         {
             enemy.GetDamage(damage);
+            
+            var audioList = AudioList.Instance;
+            audioList.PlayOneShot(audioList.flowerImpactWhite,audioList.flowerImpactWhiteVolume);
         }
             
         Destroy(gameObject);
