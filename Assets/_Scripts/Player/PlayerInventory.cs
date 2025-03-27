@@ -1,21 +1,22 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerInventory : MonoBehaviour
 {
-    [SerializeField] private int _maxFlowerAmount;
+    public int MaxFlowerAmount { get; private set; } = 6;
     public List<Flower> Flowers { get; private set; } =  new List<Flower>();
     public int CurrentMaterials { get; private set; } = 0;
 
     private void Awake()
     {
-        _maxFlowerAmount--;
+        MaxFlowerAmount--;
     }
 
     public bool AddFlower(Flower flower)
     {
-        if (Flowers.Count >= _maxFlowerAmount) return false;
+        if (Flowers.Count >= MaxFlowerAmount) return false;
         
         Flowers.Add(flower);
         
@@ -31,5 +32,10 @@ public class PlayerInventory : MonoBehaviour
     public void EmptyMaterials()
     {
         CurrentMaterials = 0;
+    }
+
+    public void EmptyFlowers()
+    {
+        Flowers.Clear();
     }
 }
