@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using _Scripts.Audio;
 using UnityEngine;
@@ -167,6 +168,13 @@ namespace _Scripts.Player
         {
             Pause();
             QuitEndScreen();
+            StartCoroutine(DelaySelect());
+        }
+
+        private IEnumerator DelaySelect()
+        {
+            yield return new WaitForSeconds(0.2f);
+            StartButton.Select();
         }
 
         private void PlayUISound()
