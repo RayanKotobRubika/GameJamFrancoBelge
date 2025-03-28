@@ -460,6 +460,7 @@ MonoBehaviour:
   Hat: {fileID: 7117382499364016484}
   Speed: 10
   maxSpeed: 0
+  tweenDuration: 0.5
 --- !u!114 &608719643869755427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -663,7 +664,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 116
   m_CollisionDetection: 2
 --- !u!136 &4016026851781054967
 CapsuleCollider:
